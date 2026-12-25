@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="neon_noir">
-  <title>PΛPER CROWN — Official Band Archive &amp; Audio Showcase</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>PΛPER CROWN — 劃地為王｜東京流行搖滾樂團</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Sora:wght@600;700;800&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tone@14.9.17/build/Tone.js"></script>
   <style>
     :root {
       color-scheme: dark;
 
-      /* Page and surfaces: hierarchy by lightness, darkest at the base */
+      /* Page and surfaces */
       --background: #0a0a12;
       --surface-container-low: #111118;
       --surface-container: #141422;
@@ -43,44 +44,55 @@
       --data-4: #b388ff;
       --data-context: #6e6680;
 
-      /* Fonts: Non-Latin Noto Sans TC listed alongside Sora / Space Mono */
-      --font-headline: 'Sora', 'Noto Sans TC', sans-serif;
-      --font-body: 'Noto Sans TC', 'Sora', sans-serif;
+      /* Fonts (Non-Latin first per design_foundation) */
+      --font-headline: 'Noto Sans TC', 'Sora', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
       --font-label: 'Space Mono', 'Noto Sans TC', monospace;
 
-      /* Shape: machined panels */
+      /* Shape */
       --rounded: 0.125rem;
       --rounded-lg: 0.25rem;
       --rounded-full: 0.75rem;
 
       /* Style effects */
-      --glow-text: 0 0 8px currentColor;
+      --glow-text: 0 0 10px currentColor;
       --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
       --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
-      --glow-tertiary: 0 0 14px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --glow-tertiary: 0 0 16px color-mix(in srgb, var(--tertiary) 35%, transparent);
       --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
-      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 50%, transparent);
-      --cyan-border: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
-      --cyan-border-lit: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
-      --tertiary-border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      --neon-border-gold: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
       --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
-      --cyan-inset: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
       --glow-line: drop-shadow(0 0 4px currentColor);
-      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
-      --spray-pink: radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 48%);
-      --spray-cyan: radial-gradient(circle at 82% 70%, color-mix(in srgb, var(--secondary) 9%, transparent) 0%, transparent 45%);
+      --scanlines: repeating-linear-gradient(
+        to bottom,
+        transparent 0 3px,
+        color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px
+      );
+      --spray-mist-pink: radial-gradient(
+        circle at 18% 22%,
+        color-mix(in srgb, var(--primary) 12%, transparent) 0%,
+        transparent 46%
+      );
+      --spray-mist-cyan: radial-gradient(
+        circle at 84% 12%,
+        color-mix(in srgb, var(--secondary) 9%, transparent) 0%,
+        transparent 42%
+      );
 
       /* Shared semantic & focus tokens */
       --positive: #00ffcc;
       --warning: #ffe04a;
       --focus: #ff2d78;
 
-      /* Narrative Type Scale */
+      /* Type scale (Narrative) */
       --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
-      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
       --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
-      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
 
       /* Spacing scale */
       --space-xs: 0.25rem;
@@ -113,16 +125,17 @@
       scroll-behavior: smooth;
     }
     header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select, textarea {
-      font-family: inherit;
+    body {
+      background-color: var(--background);
+      background-image: var(--scanlines), var(--spray-mist-pink), var(--spray-mist-cyan);
+      background-attachment: fixed;
     }
 
-    /* Page canvas with subtle scan-line texture */
-    .page-shell {
-      background-color: var(--background);
-      background-image: var(--scanlines);
-      min-height: 100vh;
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
     }
 
     .page-grid {
@@ -135,19 +148,51 @@
     }
     .page-grid * { min-width: 0; }
 
-    /* Focus visibility */
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .muted { color: var(--on-surface-variant); }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-latin {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .neon-pink {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+    }
+    .neon-gold {
+      color: var(--tertiary);
+      text-shadow: var(--glow-text);
+    }
+    .neon-cyan {
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
     }
 
-    /* Header & Top Navigation Bar (Static, Logo on Right per User Request) */
+    /* Header & Top-Right Brand Logo */
     .site-header {
       border-bottom: 1px solid var(--outline-variant);
-      background-color: var(--surface-container-low);
-      background-image: var(--scanlines);
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
     }
-
     .header-inner {
       max-width: 1200px;
       margin: 0 auto;
@@ -158,159 +203,74 @@
       gap: var(--space-lg);
       flex-wrap: wrap;
     }
-
-    .nav-links {
+    .header-nav {
       display: flex;
       align-items: center;
-      gap: var(--space-md);
+      gap: var(--space-lg);
       flex-wrap: wrap;
     }
-
     .nav-link {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
       text-decoration: none;
-      padding: var(--space-xs) var(--space-sm);
-      border-bottom: 1px solid transparent;
+      padding: var(--space-sm) 0;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
+      border-bottom: 1px solid transparent;
       transition: color var(--dur-short) var(--ease-out),
                   border-color var(--dur-short) var(--ease-out),
                   text-shadow var(--dur-short) var(--ease-out);
     }
-
-    .nav-link:hover,
-    .nav-link.is-active {
+    .nav-link:hover, .nav-link.is-active {
       color: var(--primary);
       border-bottom-color: var(--primary);
       text-shadow: var(--glow-text);
     }
 
-    .nav-code {
-      color: var(--secondary);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-    }
-
-    /* Right-side Brand Logo Lockup */
-    .header-brand-right {
+    .header-brand {
       display: flex;
       align-items: center;
       gap: var(--space-md);
       margin-left: auto;
-      padding: var(--space-xs) var(--space-sm);
-      background: var(--surface-container);
-      border: var(--neon-border);
-      border-radius: var(--rounded-lg);
-      box-shadow: var(--neon-inset);
     }
-
     .header-brand-meta {
       text-align: right;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--space-xs);
     }
-
-    .header-brand-title {
-      font-family: var(--font-headline);
+    .header-brand-name {
+      font-family: 'Sora', var(--font-headline);
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 1rem;
       letter-spacing: 0.06em;
       color: var(--on-surface);
-      line-height: 1.1;
     }
-
     .header-brand-sub {
       font-family: var(--font-label);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--secondary);
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--tertiary);
     }
-
-    .nav-logo-frame {
-      width: 48px;
-      height: 48px;
-      border-radius: var(--rounded);
+    .header-logo-frame {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-lg);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary);
       overflow: hidden;
-      border: var(--cyan-border-lit);
-      background: var(--background);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--surface-container);
       flex-shrink: 0;
     }
-
-    .nav-logo-img {
+    .header-logo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    /* Typography helpers */
-    .kicker {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
-      margin: 0 0 var(--space-sm) 0;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .kicker-zh {
-      letter-spacing: 0;
-      text-transform: none;
-    }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      border-left: 2px solid var(--primary);
-      padding-left: var(--space-md);
-      margin-bottom: var(--space-lg);
-    }
-
-    .section-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--on-surface);
-      margin: 0;
-    }
-
-    .section-lead {
-      color: var(--on-surface-variant);
-      margin: 0;
-      max-width: 65ch;
-    }
-
-    .neon-text-pink {
-      color: var(--primary);
-      text-shadow: var(--glow-text);
-    }
-
-    .neon-text-cyan {
-      color: var(--secondary);
-      text-shadow: var(--glow-text);
-    }
-
-    .neon-text-yellow {
-      color: var(--tertiary);
-      text-shadow: var(--glow-text);
-    }
-
-    /* Neon-edged Panels */
+    /* Neon Panels & Buttons */
     .neon-panel {
       background: var(--surface-container);
       border: var(--neon-border);
@@ -318,18 +278,15 @@
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
     }
-
     .neon-panel.is-cyan {
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .neon-panel.is-gold {
+      border: var(--neon-border-gold);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--tertiary) 10%, transparent);
     }
 
-    .neon-panel.is-neutral {
-      border: 1px solid var(--outline-variant);
-      box-shadow: none;
-    }
-
-    /* Buttons (Dark fill, neon border, machined corners) */
     .btn-neon {
       background: var(--surface-container);
       color: var(--primary);
@@ -349,148 +306,117 @@
       transition: box-shadow var(--dur-short) var(--ease-out),
                   border-color var(--dur-short) var(--ease-out),
                   background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
                   text-shadow var(--dur-short) var(--ease-out);
     }
-
     .btn-neon:hover {
       border-color: var(--primary);
       box-shadow: var(--glow-primary);
       text-shadow: var(--glow-text);
+      background: var(--surface-container-high);
     }
-
     .btn-neon:active {
-      background-color: var(--surface-container-high);
+      transform: translateY(1px);
     }
-
     .btn-neon.is-cyan {
       color: var(--secondary);
-      border: var(--cyan-border-lit);
+      border-color: color-mix(in srgb, var(--secondary) 55%, transparent);
     }
-
     .btn-neon.is-cyan:hover {
       border-color: var(--secondary);
       box-shadow: var(--glow-secondary);
-      text-shadow: var(--glow-text);
     }
-
     .btn-neon.is-active {
-      background-color: var(--surface-container-high);
+      background: color-mix(in srgb, var(--primary-container) 35%, var(--surface-container-high));
       border-color: var(--primary);
+      color: var(--on-primary-container);
       box-shadow: var(--glow-primary);
-      text-shadow: var(--glow-text);
     }
-
     .btn-neon.is-cyan.is-active {
+      background: color-mix(in srgb, var(--secondary) 16%, var(--surface-container-high));
       border-color: var(--secondary);
+      color: var(--secondary);
       box-shadow: var(--glow-secondary);
-      text-shadow: var(--glow-text);
     }
 
-    .btn-neon:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    /* Badges & Tags */
+    /* Badges */
     .tag-badge {
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-      padding: 2px var(--space-sm);
+      padding: 0.2rem 0.55rem;
       border-radius: var(--rounded);
-      border: 1px solid var(--outline);
       font-family: var(--font-label);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
+      border: 1px solid var(--outline);
       color: var(--on-surface-variant);
-      background: transparent;
+      background: var(--surface-container-low);
+      white-space: nowrap;
     }
-
     .tag-badge.is-pink {
-      border: var(--neon-border-lit);
+      border-color: var(--primary);
       color: var(--primary);
     }
-
     .tag-badge.is-cyan {
-      border: var(--cyan-border-lit);
+      border-color: var(--secondary);
       color: var(--secondary);
     }
-
-    .tag-badge.is-yellow {
-      border: var(--tertiary-border);
+    .tag-badge.is-gold {
+      border-color: var(--tertiary);
       color: var(--tertiary);
     }
 
-    /* Hero Section — Street Crown & Neon Spray Aesthetic */
+    /* Hero Section */
     .hero-section {
-      position: relative;
-      background-color: var(--surface-container-low);
-      background-image: var(--spray-pink), var(--spray-cyan), var(--scanlines);
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-2xl) var(--space-xl);
-      overflow: hidden;
-    }
-
-    .hero-crown-wireframe {
-      position: absolute;
-      top: var(--space-md);
-      right: var(--space-md);
-      width: 220px;
-      height: 140px;
-      color: var(--outline);
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
-    .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
       gap: var(--space-xl);
       align-items: center;
-      position: relative;
-      z-index: 1;
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
     }
-
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
     .hero-title {
-      font-family: var(--font-headline);
+      font-family: 'Sora', var(--font-headline);
       font-size: var(--display-size);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.02em;
-      color: var(--on-surface);
-      margin: 0 0 var(--space-md) 0;
     }
-
-    .hero-lambda {
-      color: var(--primary);
-      text-shadow: var(--glow-text);
-    }
-
-    .hero-quote {
-      font-size: var(--subhead-size);
-      color: var(--on-surface);
-      border-left: 2px solid var(--secondary);
-      padding-left: var(--space-md);
-      margin: 0 0 var(--space-md) 0;
-      max-width: 58ch;
-    }
-
-    .hero-quote-author {
+    .hero-subtitle-line {
       display: block;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
       margin-top: var(--space-xs);
     }
-
-    .hero-desc {
-      color: var(--on-surface-variant);
-      max-width: 62ch;
-      margin: 0 0 var(--space-lg) 0;
+    .manifesto-quote {
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      background: color-mix(in srgb, var(--surface-container-low) 85%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
-
+    .manifesto-quote blockquote {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .manifesto-quote cite {
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -498,77 +424,53 @@
       align-items: center;
     }
 
-    /* Hero Logo & HUD Spec Panel */
-    .hero-emblem-card {
-      background: var(--surface-container);
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
+    .hero-logo-stage {
+      position: relative;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: var(--space-md);
     }
-
-    .hero-logo-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      max-width: 300px;
-      margin: 0 auto;
-      border-radius: var(--rounded);
-      overflow: hidden;
-      border: 1px solid var(--outline-variant);
-      background: var(--background);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .stencil-crown-top {
+      width: 112px;
+      height: 54px;
+      color: var(--tertiary);
+      filter: var(--glow-line);
     }
-
-    .hero-logo-img {
+    .main-logo-card {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary), var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      position: relative;
+    }
+    .main-logo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: var(--rounded);
       display: block;
     }
-
-    .hud-specs {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-sm);
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-md);
-    }
-
-    .hud-spec-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .hud-spec-label {
+    .spray-tag-caption {
       font-family: var(--font-label);
-      font-size: 0.7rem;
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .hud-spec-val {
-      font-family: var(--font-body);
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--on-surface);
-    }
-
-    /* Key Figures Strip */
-    .kpi-grid {
+    /* Key Figures Grid */
+    .figures-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
       gap: var(--space-md);
     }
-
-    .kpi-tile {
+    .figure-tile {
       background: var(--surface-container);
       border: var(--neon-border);
       box-shadow: var(--neon-inset);
@@ -578,120 +480,106 @@
       flex-direction: column;
       gap: var(--space-xs);
     }
-
-    .kpi-tile.is-cyan {
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
+    .figure-tile.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
     }
-
-    .kpi-label {
+    .figure-label {
       font-family: var(--font-label);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
     }
-
-    .kpi-value {
-      font-family: var(--font-headline);
-      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-      font-weight: 700;
+    .figure-value {
+      font-family: 'Sora', var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
       line-height: 1.15;
     }
-
-    .kpi-caption {
+    .figure-caption {
       font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
 
-    /* Origin & Manifesto Asymmetric Grid */
-    .origin-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
       gap: var(--space-lg);
-      align-items: stretch;
+      padding-top: var(--space-md);
     }
-
-    .origin-story-list {
-      display: grid;
-      gap: var(--space-md);
-      margin-top: var(--space-md);
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
     }
-
-    .origin-beat {
-      background: var(--surface-container-low);
-      border-left: 2px solid var(--secondary);
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-    }
-
-    .origin-beat h3 {
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
       display: flex;
       align-items: center;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
 
-    .origin-beat p {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-size: 0.95rem;
+    /* Origin & Timeline */
+    .origin-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
     }
-
-    .crown-blueprint {
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-tabs {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-md);
+      gap: var(--space-sm);
     }
-
-    .crown-svg-stage {
+    .timeline-btn {
+      width: 100%;
+      text-align: left;
       background: var(--surface-container-low);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      padding: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .timeline-btn:hover {
+      border-color: var(--secondary);
+      color: var(--on-surface);
+    }
+    .timeline-btn.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      box-shadow: var(--glow-primary);
+    }
+    .timeline-year {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .timeline-detail {
+      min-height: 240px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: var(--space-md);
-    }
-
-    .crown-svg-stage svg {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
-      filter: var(--glow-line);
-    }
-
-    .blueprint-facts {
-      display: grid;
-      gap: var(--space-sm);
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-md);
-    }
-
-    .blueprint-row {
-      display: flex;
-      justify-content: space-between;
-      gap: var(--space-md);
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--outline-variant);
-      padding-bottom: var(--space-xs);
-    }
-
-    .blueprint-row span:first-child {
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.8rem;
-    }
-
-    .blueprint-row span:last-child {
-      color: var(--on-surface);
-      font-weight: 500;
-      text-align: right;
     }
 
     /* Members Section */
@@ -700,7 +588,6 @@
       grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
       gap: var(--space-lg);
     }
-
     .member-card {
       background: var(--surface-container);
       border: var(--neon-border);
@@ -709,70 +596,47 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
     }
-
     .member-card.is-cyan {
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
     }
-
-    .member-card:hover {
-      border-color: var(--primary);
-      box-shadow: var(--glow-primary);
+    .member-card.is-gold {
+      border: var(--neon-border-gold);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--tertiary) 10%, transparent);
     }
-
-    .member-card.is-cyan:hover {
-      border-color: var(--secondary);
-      box-shadow: var(--glow-secondary);
-    }
-
     .member-photo-wrap {
       position: relative;
-      width: 100%;
       aspect-ratio: 3 / 4;
       background: var(--surface-container-low);
-      border-bottom: 1px solid var(--outline-variant);
       overflow: hidden;
+      border-bottom: 1px solid var(--outline-variant);
     }
-
-    .member-photo {
+    .member-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform var(--dur-long) var(--ease-out);
     }
-
-    .member-photo-overlay {
+    .member-card:hover .member-photo-wrap img {
+      transform: scale(1.03);
+    }
+    .member-role-bar {
       position: absolute;
-      inset: auto 0 0 0;
-      padding: var(--space-md) var(--space-lg) var(--space-sm);
-      background: linear-gradient(to top, var(--background) 15%, transparent 100%);
+      left: var(--space-sm);
+      bottom: var(--space-sm);
+      right: var(--space-sm);
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
       gap: var(--space-sm);
     }
-
-    .member-role-badge {
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 2px var(--space-sm);
-      background: var(--surface-container);
-      border: var(--neon-border-lit);
-      color: var(--primary);
-      border-radius: var(--rounded);
-    }
-
-    .member-card.is-cyan .member-role-badge {
-      border: var(--cyan-border-lit);
-      color: var(--secondary);
-    }
-
     .member-body {
       padding: var(--space-lg);
       display: flex;
@@ -780,217 +644,124 @@
       gap: var(--space-md);
       flex: 1;
     }
-
     .member-name-row {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
+      justify-content: space-between;
       gap: var(--space-sm);
       flex-wrap: wrap;
     }
-
     .member-name {
-      font-family: var(--font-headline);
-      font-size: 1.4rem;
+      font-size: var(--subhead-size);
       font-weight: 700;
-      color: var(--on-surface);
-      margin: 0;
     }
-
     .member-romaji {
       font-family: var(--font-label);
-      font-size: 0.75rem;
+      font-size: var(--label-size);
       color: var(--on-surface-variant);
-      letter-spacing: 0.06em;
     }
-
-    .member-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-    }
-
-    .member-tabs {
+    .member-specs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-xs);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+    }
+    .member-specs dt {
+      color: var(--on-surface-variant);
+    }
+    .member-specs dd {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .member-story-toggle {
+      margin-top: auto;
+      padding-top: var(--space-sm);
       border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-md);
     }
-
-    .member-tab-btn {
-      background: var(--surface-container-low);
-      color: var(--on-surface-variant);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: var(--space-xs) var(--space-sm);
-      min-height: 44px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .member-tab-btn:hover {
-      color: var(--on-surface);
-      border-color: var(--outline);
-    }
-
-    .member-tab-btn.is-active {
-      background: var(--surface-container-high);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-
-    .member-card.is-cyan .member-tab-btn.is-active {
-      color: var(--secondary);
-      border-color: var(--secondary);
-    }
-
-    .member-panel-content {
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
+    .member-story-drawer {
+      margin-top: var(--space-md);
       padding: var(--space-md);
-      font-size: 0.92rem;
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
       color: var(--on-surface-variant);
-      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
     }
+    .member-story-drawer[hidden] { display: none; }
 
-    .member-panel-content strong {
-      color: var(--on-surface);
-    }
-
-    .member-quote-box {
-      border-left: 2px solid var(--primary);
-      padding-left: var(--space-sm);
-      color: var(--on-surface);
-      font-size: 0.9rem;
-      margin: 0 0 var(--space-sm) 0;
-    }
-
-    .member-card.is-cyan .member-quote-box {
-      border-left-color: var(--secondary);
-    }
-
-    /* Support Musicians Bar */
     .support-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
       gap: var(--space-md);
-      margin-top: var(--space-lg);
     }
 
-    .support-card {
+    /* Built-in Audio Player & Discography */
+    .audio-console {
       background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    /* Interactive Audio Player & Visualizer Section */
-    .player-shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .player-deck {
-      background: var(--surface-container);
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
+      border: var(--neon-border-lit);
+      box-shadow: var(--glow-primary), var(--neon-inset);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .console-track-info {
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: var(--space-sm);
     }
-
-    .player-now-playing {
+    .console-now-playing {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-md);
+      align-items: center;
+      gap: var(--space-sm);
       flex-wrap: wrap;
     }
-
-    .player-track-title {
-      font-family: var(--font-headline);
-      font-size: 1.5rem;
+    .console-title {
+      font-size: var(--subhead-size);
       font-weight: 700;
       color: var(--on-surface);
-      margin: 0;
     }
-
-    .player-track-meta {
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0 0;
-    }
-
-    .visualizer-frame {
-      background: var(--background);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: var(--space-sm);
-      position: relative;
-      min-height: 190px;
+    .console-controls {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    #audio-canvas {
-      width: 100%;
-      height: 160px;
-      min-height: 160px;
-      display: block;
-    }
-
-    .viz-hud-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      color: var(--on-surface-variant);
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-xs);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
       margin-top: var(--space-xs);
     }
-
-    .player-progress-wrap {
+    .console-progress-row {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
     }
-
-    .player-slider-label {
-      display: flex;
-      justify-content: space-between;
+    .console-time {
       font-family: var(--font-label);
       font-size: 0.75rem;
       color: var(--on-surface-variant);
+      min-width: 42px;
     }
-
-    input[type="range"].neon-range {
+    .range-neon {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
       background: var(--surface-container-high);
+      border: 1px solid var(--outline);
       border-radius: var(--rounded);
-      outline: none;
       cursor: pointer;
     }
-
-    input[type="range"].neon-range::-webkit-slider-thumb {
+    .range-neon::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 16px;
@@ -999,406 +770,323 @@
       background: var(--primary);
       border: 1px solid var(--on-surface);
       box-shadow: var(--glow-primary);
-      cursor: pointer;
     }
-
-    .player-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      flex-wrap: wrap;
-    }
-
-    .player-transport {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .player-playlist {
-      background: var(--surface-container);
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .playlist-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .track-row-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-container-low);
+    .viz-box {
+      background: var(--background);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      min-height: 48px;
-      cursor: pointer;
+      padding: var(--space-sm);
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: var(--space-sm);
-      color: var(--on-surface);
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  border-color var(--dur-micro) var(--ease-out);
+      min-height: 132px;
     }
-
-    .track-row-btn:hover {
-      background: var(--surface-container-high);
-      border-color: var(--outline);
-    }
-
-    .track-row-btn.is-playing {
-      background: var(--surface-container-high);
-      border-color: var(--primary);
-      border-left: 3px solid var(--primary);
-    }
-
-    .track-row-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: block;
-    }
-
-    .track-row-sub {
-      font-size: 0.78rem;
-      color: var(--on-surface-variant);
-      display: block;
-    }
-
-    .track-row-dur {
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--secondary);
-      flex-shrink: 0;
-    }
-
-    /* Timeline & Awards */
-    .history-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .timeline-list {
-      display: grid;
-      gap: var(--space-md);
-      border-left: 2px solid var(--outline-variant);
-      padding-left: var(--space-lg);
-    }
-
-    .timeline-item {
-      position: relative;
-      background: var(--surface-container);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .timeline-item.is-milestone {
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
-    }
-
-    .timeline-year {
-      font-family: var(--font-label);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: var(--space-xs);
-      display: inline-block;
-    }
-
-    .timeline-item h3 {
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
-    }
-
-    .timeline-item p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Tables (Awards & Discography / Live) */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded-lg);
-      background: var(--surface-container);
-    }
-
-    table.hud-table {
+    #audio-visualizer {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+      height: 92px;
+      min-height: 92px;
+      display: block;
     }
-
-    .hud-table th {
+    .viz-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
       font-family: var(--font-label);
       font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      text-align: left;
       color: var(--on-surface-variant);
-      background: var(--surface-container-low);
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--outline);
     }
 
-    .hud-table td {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
-      color: var(--on-surface);
-      vertical-align: top;
-    }
-
-    .hud-table tr:nth-child(even) td {
-      background: var(--surface-container-low);
-    }
-
-    .hud-table tr.is-winner td:first-child {
-      border-left: 2px solid var(--tertiary);
-    }
-
-    /* Discography & Live Filter Bar */
-    .filter-bar {
+    /* Discography Filter & Cards */
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
+      align-items: center;
     }
-
-    .disco-grid {
+    .discography-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
       gap: var(--space-lg);
     }
-
     .album-card {
       background: var(--surface-container);
-      border: 1px solid var(--outline-variant);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
     }
-
-    .album-card.is-full {
-      border: var(--neon-border);
-      box-shadow: var(--neon-inset);
+    .album-card.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
     }
-
-    .album-card.is-mini {
-      border: var(--cyan-border);
-      box-shadow: var(--cyan-inset);
+    .album-card.is-gold {
+      border: var(--neon-border-gold);
+      box-shadow: inset 0 0 12px color-mix(in srgb, var(--tertiary) 10%, transparent);
     }
-
-    .album-header {
+    .album-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
     }
-
     .album-title {
-      font-family: var(--font-headline);
-      font-size: 1.2rem;
+      font-size: var(--subhead-size);
       font-weight: 700;
+    }
+    .track-list {
+      list-style: none;
       margin: 0;
-      color: var(--on-surface);
-    }
-
-    .album-date {
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--secondary);
-    }
-
-    .tracklist-ol {
-      margin: 0;
-      padding-left: 1.25rem;
-      color: var(--on-surface-variant);
-      font-size: 0.88rem;
-      display: grid;
-      gap: 4px;
-    }
-
-    .editions-row {
+      padding: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: var(--space-xs);
+    }
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .track-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .track-item.is-playing {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .track-play-btn {
+      background: transparent;
+      border: 1px solid var(--outline);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .track-play-btn:hover, .track-item.is-playing .track-play-btn {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--glow-primary);
+    }
+    .track-name-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .track-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .box-ref-bar {
       margin-top: auto;
       padding-top: var(--space-sm);
       border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .box-ref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .box-code {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-mini-btn {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.35rem 0.75rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .copy-mini-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
     }
 
-    /* Live Tour Section */
-    .tour-grid {
+    /* Singles Strip */
+    .singles-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: var(--space-lg);
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
     }
 
-    .tour-stop-list {
+    /* Tables (Awards & Live) */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    .neon-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .neon-table th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    .neon-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .neon-table tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--surface-container) 50%, transparent);
+    }
+    .neon-table tr.is-win td:first-child {
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .tour-schedule-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
       gap: var(--space-sm);
     }
-
-    .tour-stop-chip {
+    .tour-stop {
       background: var(--surface-container-low);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--space-xs);
     }
-
-    .tour-stop-chip.is-finale {
-      border: var(--neon-border-lit);
-      background: var(--surface-container-high);
-    }
-
-    .tour-stop-date {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--secondary);
-    }
-
-    .tour-stop-venue {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--on-surface);
+    .tour-stop.is-final {
+      border-color: var(--primary);
+      box-shadow: var(--neon-inset);
     }
 
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--outline-variant);
       background: var(--surface-container-low);
+      margin-top: var(--space-2xl);
       padding: var(--space-xl) var(--space-lg);
-      margin-top: var(--space-xl);
     }
-
     .footer-inner {
       max-width: 1200px;
       margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: var(--space-xl);
-      flex-wrap: wrap;
+      align-items: start;
     }
-
     .channel-list {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: var(--space-sm);
     }
-
-    .channel-chip {
+    .channel-item {
       background: var(--surface-container);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
-      padding: var(--space-xs) var(--space-md);
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--on-surface);
-      cursor: pointer;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
-    }
-
-    .channel-chip:hover {
-      border-color: var(--secondary);
-      color: var(--secondary);
-    }
-
-    .copy-feedback {
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      color: var(--positive);
-      min-height: 1.2em;
-      margin-top: var(--space-xs);
-    }
-
-    /* Image fallback banner if image unavailable */
-    .img-fallback-badge {
-      display: none;
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      width: 100%;
-      height: 100%;
-      padding: var(--space-md);
-      text-align: center;
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.78rem;
+      gap: 0.2rem;
     }
 
-    /* Scroll reveal utility */
-    .reveal-block {
-      opacity: 1;
-      transform: translateY(0);
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
       transition: opacity var(--dur-long) var(--ease-out),
                   transform var(--dur-long) var(--ease-out);
     }
-
-    .reveal-block.will-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-
-    .reveal-block.is-visible {
+    .reveal-item.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .origin-grid,
-      .player-shell,
-      .history-split,
-      .tour-grid {
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .hero-section,
+      .origin-split,
+      .timeline-shell,
+      .audio-console,
+      .footer-inner {
         grid-template-columns: 1fr;
+      }
+      .header-brand {
+        margin-left: 0;
+      }
+      .header-brand-meta {
+        text-align: left;
       }
     }
 
     @media (max-width: 640px) {
       .page-grid {
+        grid-template-columns: 1fr;
         padding: var(--space-md);
         gap: var(--space-xl);
       }
       .header-inner {
-        padding: var(--space-sm) var(--space-md);
+        padding: var(--space-md);
       }
-      .hero-section {
-        padding: var(--space-lg) var(--space-md);
+      .header-nav {
+        gap: var(--space-md);
       }
-      .header-brand-right {
-        width: 100%;
-        justify-content: flex-end;
+      .console-controls {
+        justify-content: flex-start;
       }
     }
 
@@ -1412,1426 +1100,1372 @@
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <!-- Top Navigation Bar (Logo fixed at top-right as requested) -->
-    <header class="site-header">
-      <div class="header-inner">
-        <nav class="nav-links" aria-label="主導覽列">
-          <a href="#manifesto" class="nav-link is-active">
-            <span class="nav-code">01</span><span>起源與王冠</span>
-          </a>
-          <a href="#members" class="nav-link">
-            <span class="nav-code">02</span><span>團員檔案</span>
-          </a>
-          <a href="#player" class="nav-link">
-            <span class="nav-code">03</span><span>音源試聽</span>
-          </a>
-          <a href="#history" class="nav-link">
-            <span class="nav-code">04</span><span>歷程與榮譽</span>
-          </a>
-          <a href="#discography" class="nav-link">
-            <span class="nav-code">05</span><span>作品與巡演</span>
-          </a>
-        </nav>
 
-        <div class="header-brand-right" aria-label="PΛPER CROWN 官方識別">
-          <div class="header-brand-meta">
-            <span class="header-brand-title">PΛPER CROWN</span>
-            <span class="header-brand-sub">TOKYO // CROWNIES</span>
-          </div>
-          <div class="nav-logo-frame">
-            <img
-              src="https://images.plurk.com/3YDWK5spCeXZRJDyWu870f.jpg"
-              alt="PΛPER CROWN 官方 LOGO"
-              class="nav-logo-img"
-              onerror="handleImgFallback(this, 'PΛPER CROWN')"
-            >
-            <div class="img-fallback-badge">PΛPER<br>CROWN</div>
-          </div>
+  <!-- Top Navigation & Top-Right Main Logo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <nav class="header-nav" aria-label="主導覽列">
+        <a href="#story" class="nav-link is-active" onclick="setActiveNav(this)">樂團起源</a>
+        <a href="#members" class="nav-link" onclick="setActiveNav(this)">團員介紹</a>
+        <a href="#discography" class="nav-link" onclick="setActiveNav(this)">音樂試聽</a>
+        <a href="#live-awards" class="nav-link" onclick="setActiveNav(this)">巡演與獎項</a>
+      </nav>
+      <div class="header-brand">
+        <div class="header-brand-meta">
+          <span class="header-brand-name">PΛPER CROWN</span>
+          <span class="header-brand-sub">TOKYO // EST. 2015 // CROWNIES</span>
+        </div>
+        <div class="header-logo-frame">
+          <img src="https://images.plurk.com/3YDWK5spCeXZRJDyWu870f.jpg" alt="PΛPER CROWN 樂團右上角標誌">
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="page-grid">
-      <!-- HERO SECTION -->
-      <section class="hero-section" aria-labelledby="hero-heading">
-        <svg class="hero-crown-wireframe" viewBox="0 0 220 140" fill="none" aria-hidden="true">
-          <path d="M18 112 L34 42 L74 78 L110 18 L146 78 L186 42 L202 112 Z" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M24 124 H196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <circle cx="110" cy="18" r="4" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="34" cy="42" r="3" stroke="currentColor" stroke-width="1.5"/>
-          <circle cx="186" cy="42" r="3" stroke="currentColor" stroke-width="1.5"/>
+  <main class="page-grid">
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="樂團首頁主視覺">
+      <div class="hero-copy">
+        <div class="kicker">
+          <span class="kicker-latin">RE:LIGHT RECORDS // PULSE CREATIVE</span>
+        </div>
+        <h1 class="hero-title">
+          PΛPER CROWN
+          <span class="hero-subtitle-line">以紙為冠・劃地為王</span>
+        </h1>
+        <div class="manifesto-quote">
+          <blockquote>「この紙の王冠は、僕らが築く、嘘のない音楽の王国の証だ。」</blockquote>
+          <cite>—— 篠原玲司（貝斯手・核心詞曲創作）</cite>
+        </div>
+        <p class="muted">
+          2015 年成立於日本東京的流行搖滾樂團。由主唱東雲瑛二、吉他手佐久間智樹與貝斯手篠原玲司三人組成，將流行旋律、強勁搖滾節奏與青春叛逆張力熔於一爐，攜手粉絲「Crownies（クラウニーズ／クラウニ）」用紙做的皇冠築起毫無虛假的音樂王國。
+        </p>
+        <div class="hero-actions">
+          <a href="#discography" class="btn-neon">
+            <i data-lucide="play" aria-hidden="true"></i>
+            <span>開啟內建試聽播放器</span>
+          </a>
+          <a href="#members" class="btn-neon is-cyan">
+            <i data-lucide="users" aria-hidden="true"></i>
+            <span>認識三位核心團員</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-logo-stage">
+        <!-- Street Spray-Paint Crown Stencil SVG -->
+        <svg class="stencil-crown-top" viewBox="0 0 140 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 54L8 20L38 38L70 8L102 38L132 20L126 54H14Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="miter"/>
+          <path d="M12 61H128" stroke="currentColor" stroke-width="3" stroke-dasharray="10 4 24 5"/>
+          <circle cx="70" cy="8" r="3" fill="currentColor"/>
+          <circle cx="8" cy="20" r="2.5" fill="currentColor"/>
+          <circle cx="132" cy="20" r="2.5" fill="currentColor"/>
         </svg>
-
-        <div class="hero-grid">
-          <div>
-            <p class="kicker">
-              <i data-lucide="crown" width="16" height="16" aria-hidden="true"></i>
-              <span>POP-ROCK // INDIE ROCK // TOKYO EST. 2015</span>
-            </p>
-            <h1 id="hero-heading" class="hero-title">
-              P<span class="hero-lambda">Λ</span>PER CROWN
-            </h1>
-            <blockquote class="hero-quote">
-              「この紙の王冠は、僕らが築く、嘘のない音楽の王国の証だ。」
-              <span class="hero-quote-author">— 篠原玲司 (Bass &amp; Songwriter)</span>
-            </blockquote>
-            <p class="hero-desc">
-              2015 年成立於東京的流行搖滾三人樂團。將流行旋律的清新呼吸、搖滾節奏的強勁推力與青春反叛的能量揉為一體——戴上紙做的皇冠，在充滿框架的現實街頭劃地為王，為所有 Crownies 築起一座沒有謊言的音樂王國。
-            </p>
-            <div class="hero-actions">
-              <a href="#player" class="btn-neon">
-                <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
-                <span>啟動音源試聽機</span>
-              </a>
-              <a href="#members" class="btn-neon is-cyan">
-                <i data-lucide="users" width="16" height="16" aria-hidden="true"></i>
-                <span>探索團員檔案</span>
-              </a>
-              <span class="tag-badge is-yellow">2026–27 "PRISM" 全國巡迴啟動</span>
-            </div>
-          </div>
-
-          <aside class="hero-emblem-card" aria-label="樂團官方標誌與基本情報">
-            <div class="hero-logo-box">
-              <img
-                src="https://images.plurk.com/3YDWK5spCeXZRJDyWu870f.jpg"
-                alt="PΛPER CROWN 街頭皇冠官方標誌"
-                class="hero-logo-img"
-                onerror="handleImgFallback(this, 'PΛPER CROWN LOGO')"
-              >
-              <div class="img-fallback-badge">PΛPER CROWN<br>OFFICIAL EMBLEM</div>
-            </div>
-            <div class="hud-specs">
-              <div class="hud-spec-item">
-                <span class="hud-spec-label">FANBASE</span>
-                <span class="hud-spec-val">Crownies（クラウニーズ）</span>
-              </div>
-              <div class="hud-spec-item">
-                <span class="hud-spec-label">LABEL</span>
-                <span class="hud-spec-val">Re:Light Records</span>
-              </div>
-              <div class="hud-spec-item">
-                <span class="hud-spec-label">AGENCY</span>
-                <span class="hud-spec-val">Pulse Creative</span>
-              </div>
-              <div class="hud-spec-item">
-                <span class="hud-spec-label">NICKNAME</span>
-                <span class="hud-spec-val">紙冠 / 王冠</span>
-              </div>
-            </div>
-          </aside>
+        <div class="main-logo-card">
+          <img src="https://images.plurk.com/3YDWK5spCeXZRJDyWu870f.jpg" alt="PΛPER CROWN 首頁主視覺 LOGO">
         </div>
-      </section>
-
-      <!-- KEY FIGURES -->
-      <section aria-label="樂團關鍵里程碑數據">
-        <div class="kpi-grid">
-          <div class="kpi-tile">
-            <span class="kpi-label">FOUNDED IN TOKYO</span>
-            <span class="kpi-value neon-text-pink">2015</span>
-            <span class="kpi-caption">從東京下北澤與涉谷 Live House 起步，跨越 11 年的音樂王國</span>
-          </div>
-          <div class="kpi-tile is-cyan">
-            <span class="kpi-label">DISCOGRAPHY ARCHIVE</span>
-            <span class="kpi-value neon-text-cyan">2 張正規 / 4 張迷你</span>
-            <span class="kpi-caption">外加 4 首話題數位單曲，2026 年 9 月推出第 2 張正規專輯《PRISM》</span>
-          </div>
-          <div class="kpi-tile">
-            <span class="kpi-label">STREAMING MILESTONE</span>
-            <span class="kpi-value neon-text-pink">1,000,000+</span>
-            <span class="kpi-caption">2026.07.07 單曲《Star-Crossed Frequency》首日串流突破百萬</span>
-          </div>
-          <div class="kpi-tile is-cyan">
-            <span class="kpi-label">PRISM TOUR 2026–27</span>
-            <span class="kpi-value neon-text-yellow">12 場公演</span>
-            <span class="kpi-caption">橫跨札幌、仙台、福岡、大阪、東京至橫濱 K-Arena 最終場</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 01. ORIGIN & MANIFESTO -->
-      <section id="manifesto" class="reveal-block" aria-labelledby="manifesto-heading">
-        <div class="section-head">
-          <p class="kicker"><span>01 // ORIGIN &amp; CROWN CONCEPT</span></p>
-          <h2 id="manifesto-heading" class="section-title">便利商店炸物與紙皇冠：在無聊世界裡劃地為王</h2>
-          <p class="section-lead">
-            從高中放學後的反叛玩笑，到東京髮廊裡的命運相遇——「PΛPER CROWN」承載著三個性格迥異的靈魂對音樂最純粹的誓言。
-          </p>
-        </div>
-
-        <div class="origin-grid">
-          <div class="neon-panel">
-            <h3 style="margin-top:0; font-family:var(--font-headline);">樂團起源與命名解密</h3>
-            <div class="origin-story-list">
-              <article class="origin-beat">
-                <h3>
-                  <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
-                  <span>高中雙人樂團與「紙做的皇冠」</span>
-                </h3>
-                <p>
-                  樂團前身是吉他手佐久間智樹與貝斯手篠原玲司在高中時期組成的雙人樂團。某天放學後，兩人邊吃著便利商店的炸物邊聊起「反叛」——智樹開玩笑說，他們這些平凡的少年戴著紙做的皇冠（Paper Crown），要用音樂反抗這個無聊又充滿框架的世界。玲司記住了這個比喻，點破青春期的叛逆，也成為日後樂團定名的靈魂核心。
-                </p>
-              </article>
-
-              <article class="origin-beat">
-                <h3>
-                  <i data-lucide="terminal" width="16" height="16" aria-hidden="true"></i>
-                  <span>為何將「A」改寫為希臘字母「Λ」？</span>
-                </h3>
-                <p>
-                  為了讓字母排列更具街頭辨識度，智樹提議把 A 替換為希臘字母「Λ」（Lambda），笑稱看起來像某個秘密組織的地下代號；向來寡言的玲司也認同這正符合樂團帶點「酷」與神秘感的音樂調性。
-                </p>
-              </article>
-
-              <article class="origin-beat">
-                <h3>
-                  <i data-lucide="scissors" width="16" height="16" aria-hidden="true"></i>
-                  <span>2015 年髮廊裡的最後一塊拼圖</span>
-                </h3>
-                <p>
-                  高中畢業後仍持續創作的智樹與玲司，於 2015 年前往髮廊做造型時，結識了當時擔任髮型師助理的東雲瑛二。因聊起音樂一拍即合，瑛二極具磁性的嗓音與成熟舞台魅力，瞬間補齊了樂團最關鍵的拼圖，PΛPER CROWN 正式誕生。
-                </p>
-              </article>
-            </div>
-          </div>
-
-          <aside class="neon-panel is-cyan crown-blueprint" aria-label="皇冠線條意象與創作分工">
-            <div class="crown-svg-stage">
-              <svg viewBox="0 0 260 150" fill="none" aria-hidden="true">
-                <polygon points="24,116 44,40 88,82 130,18 172,82 216,40 236,116" stroke="var(--secondary)" stroke-width="2"/>
-                <polyline points="24,116 130,96 236,116" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <line x1="18" y1="130" x2="242" y2="130" stroke="var(--tertiary)" stroke-width="2"/>
-                <circle cx="130" cy="18" r="5" fill="var(--primary)"/>
-                <circle cx="44" cy="40" r="4" fill="var(--tertiary)"/>
-                <circle cx="216" cy="40" r="4" fill="var(--tertiary)"/>
-              </svg>
-              <span class="tag-badge is-cyan">KINGDOM ARCHITECTURE // 創作核心分工</span>
-            </div>
-
-            <div class="blueprint-facts">
-              <div class="blueprint-row">
-                <span>詞曲核心原創</span>
-                <span>篠原玲司（Bass）</span>
-              </div>
-              <div class="blueprint-row">
-                <span>主要編曲＆視覺總監</span>
-                <span>佐久間智樹（Guitar）</span>
-              </div>
-              <div class="blueprint-row">
-                <span>詞意潤飾＆旋律定稿</span>
-                <span>東雲瑛二（Vocal）</span>
-              </div>
-              <div class="blueprint-row">
-                <span>代表音樂風格</span>
-                <span>Pop-Rock / Indie / Acoustic</span>
-              </div>
-              <div class="blueprint-row">
-                <span>粉絲共同稱號</span>
-                <span>Crownies（クラウニ）</span>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 02. MEMBERS PROFILES -->
-      <section id="members" class="reveal-block" aria-labelledby="members-heading">
-        <div class="section-head">
-          <p class="kicker"><span>02 // CORE MEMBERS &amp; SUPPORT MUSICIANS</span></p>
-          <h2 id="members-heading" class="section-title">王國的構築者：三人三色的性格剖面與默契</h2>
-          <p class="section-lead">
-            在華麗與街頭霓虹的舞台背後，每個人都守著屬於自己的重量與秘密。切換下方分頁，探索三位核心成員的公開檔案、日常習慣與深夜獨白。
-          </p>
-        </div>
-
-        <div class="members-grid">
-          <!-- Member 1: 東雲瑛二 (SOURCE_IMAGE_5) -->
-          <article class="member-card" aria-label="主唱 東雲瑛二 檔案">
-            <div class="member-photo-wrap">
-              <img
-                src="https://images.plurk.com/rnnLVJ6Gn8E6JecGV3tXz.png"
-                alt="主唱 東雲瑛二 個人宣傳照"
-                class="member-photo"
-                onerror="handleImgFallback(this, '東雲瑛二 // VOCAL')"
-              >
-              <div class="img-fallback-badge">東雲瑛二<br>VOCAL</div>
-              <div class="member-photo-overlay">
-                <span class="member-role-badge">VOCAL // 主唱</span>
-                <span class="tag-badge is-yellow">179 cm</span>
-              </div>
-            </div>
-            <div class="member-body">
-              <div class="member-name-row">
-                <h3 class="member-name">東雲瑛二</h3>
-                <span class="member-romaji">SHINONOME EIJI</span>
-              </div>
-              <div class="member-stats">
-                <span class="tag-badge">1993.11.02（32歲）</span>
-                <span class="tag-badge">天蠍座</span>
-                <span class="tag-badge is-pink">ESFP 表演者</span>
-              </div>
-              <div class="member-tabs" role="tablist" aria-label="東雲瑛二 詳細切換">
-                <button type="button" class="member-tab-btn is-active" onclick="switchMemberTab('eiji', 'profile', this)">公開檔案</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('eiji', 'habits', this)">美學與習慣</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('eiji', 'inner', this)">《界線》獨白</button>
-              </div>
-              <div id="panel-eiji" class="member-panel-content"></div>
-            </div>
-          </article>
-
-          <!-- Member 2: 佐久間智樹 (_IMAGE_4) -->
-          <article class="member-card is-cyan" aria-label="吉他手 佐久間智樹 檔案">
-            <div class="member-photo-wrap">
-              <img
-                src="https://images.plurk.com/1zI22GvILyXrpfzbaZ2tqh.png"
-                alt="吉他手 佐久間智樹 個人宣傳照"
-                class="member-photo"
-                onerror="handleImgFallback(this, '佐久間智樹 // GUITAR')"
-              >
-              <div class="img-fallback-badge">佐久間智樹<br>GUITAR</div>
-              <div class="member-photo-overlay">
-                <span class="member-role-badge">GUITAR // 吉他・視覺總監</span>
-                <span class="tag-badge is-yellow">177 cm</span>
-              </div>
-            </div>
-            <div class="member-body">
-              <div class="member-name-row">
-                <h3 class="member-name">佐久間智樹</h3>
-                <span class="member-romaji">SAKUMA TOMOKI</span>
-              </div>
-              <div class="member-stats">
-                <span class="tag-badge">1996.05.15（29歲）</span>
-                <span class="tag-badge">金牛座</span>
-                <span class="tag-badge is-cyan">ENFP 競選者</span>
-              </div>
-              <div class="member-tabs" role="tablist" aria-label="佐久間智樹 詳細切換">
-                <button type="button" class="member-tab-btn is-active" onclick="switchMemberTab('tomoki', 'profile', this)">公開檔案</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('tomoki', 'habits', this)">潮流與習慣</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('tomoki', 'inner', this)">《渴望》獨白</button>
-              </div>
-              <div id="panel-tomoki" class="member-panel-content"></div>
-            </div>
-          </article>
-
-          <!-- Member 3: 篠原玲司 (_IMAGE_6) -->
-          <article class="member-card" aria-label="貝斯手 篠原玲司 檔案">
-            <div class="member-photo-wrap">
-              <img
-                src="https://images.plurk.com/55eLwKiNa7x57ELetdXAKL.png"
-                alt="貝斯手 篠原玲司 個人宣傳照"
-                class="member-photo"
-                onerror="handleImgFallback(this, '篠原玲司 // BASS')"
-              >
-              <div class="img-fallback-badge">篠原玲司<br>BASS</div>
-              <div class="member-photo-overlay">
-                <span class="member-role-badge">BASS // 貝斯・詞曲核心</span>
-                <span class="tag-badge is-yellow">181 cm</span>
-              </div>
-            </div>
-            <div class="member-body">
-              <div class="member-name-row">
-                <h3 class="member-name">篠原玲司</h3>
-                <span class="member-romaji">SHINOHARA REIJI</span>
-              </div>
-              <div class="member-stats">
-                <span class="tag-badge">1995.01.25（30歲）</span>
-                <span class="tag-badge">水瓶座</span>
-                <span class="tag-badge is-pink">ISFP 探險家</span>
-              </div>
-              <div class="member-tabs" role="tablist" aria-label="篠原玲司 詳細切換">
-                <button type="button" class="member-tab-btn is-active" onclick="switchMemberTab('reiji', 'profile', this)">公開檔案</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('reiji', 'habits', this)">靜謐與習慣</button>
-                <button type="button" class="member-tab-btn" onclick="switchMemberTab('reiji', 'inner', this)">《無聲》獨白</button>
-              </div>
-              <div id="panel-reiji" class="member-panel-content"></div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Support Musicians -->
-        <div class="support-grid" aria-label="現場演出固定支援樂手">
-          <div class="support-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-              <strong style="font-family:var(--font-headline); font-size:1.05rem;">野村 翔太（Nomura Shota）</strong>
-              <span class="tag-badge is-cyan">SUPPORT DRUMS</span>
-            </div>
-            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
-              前獨立樂團「LOUD WAVES」成員，以強勁且精準的節奏感聞名，擔任 PΛPER CROWN 所有 Live 現場演出的鼓手支柱。
-            </p>
-          </div>
-          <div class="support-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-              <strong style="font-family:var(--font-headline); font-size:1.05rem;">高橋 大貴（Takahashi Daiki）</strong>
-              <span class="tag-badge is-pink">SUPPORT KEYBOARD</span>
-            </div>
-            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">
-              前電子流行樂團「SYNTHIA」核心成員，負責現場鍵盤演奏與電子編曲支援，為《Kaleidoscope》與《PRISM》巡演注入立體音景。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03. INTERACTIVE AUDIO PREVIEW PLAYER & VISUALIZER -->
-      <section id="player" class="reveal-block" aria-labelledby="player-heading">
-        <div class="section-head">
-          <p class="kicker"><span>03 // AUDIO DECK &amp; SPECTRUM VISUALIZER</span></p>
-          <h2 id="player-heading" class="section-title">專輯試聽播放器</h2>
-          <p class="section-lead">
-            選取 PΛPER CROWN 歷代代表曲目，啟動內建 Web Audio 編曲合成器，體驗從《White Noise》的粗礪搖滾到《PRISM》的璀璨音牆。
-          </p>
-        </div>
-
-        <div class="player-shell">
-          <div class="player-deck">
-            <div class="player-now-playing">
-              <div>
-                <span id="player-album-badge" class="tag-badge is-cyan">2ND FULL ALBUM // 2026.09</span>
-                <h3 id="player-track-title" class="player-track-title">PRISM</h3>
-                <p id="player-track-meta" class="player-track-meta">詞曲：篠原玲司 ｜ 編曲：佐久間智樹・東雲瑛二 ｜ BPM 132</p>
-              </div>
-              <span id="player-status-tag" class="tag-badge is-yellow">STANDBY</span>
-            </div>
-
-            <!-- Canvas Visualizer with explicit min-height -->
-            <div class="visualizer-frame" style="min-height: 190px;">
-              <canvas id="audio-canvas" width="640" height="160" aria-label="即時音訊頻譜音波視覺圖"></canvas>
-              <div class="viz-hud-bar">
-                <span id="viz-mode-label">MODE: DUAL-WAVE + SPECTRUM</span>
-                <span id="viz-freq-label">CH: STEREO SYNTH ENGINE</span>
-              </div>
-            </div>
-
-            <div class="player-progress-wrap">
-              <div class="player-slider-label">
-                <label for="track-seek">試聽進度條（30 秒精華編曲）</label>
-                <span id="player-time-readout">00:00 / 00:30</span>
-              </div>
-              <input
-                type="range"
-                id="track-seek"
-                class="neon-range"
-                min="0"
-                max="30"
-                step="0.5"
-                value="0"
-                oninput="seekPreview(this.value)"
-              >
-            </div>
-
-            <div class="player-controls-row">
-              <div class="player-transport">
-                <button type="button" class="btn-neon is-cyan" onclick="prevTrack()" aria-label="上一首曲目">
-                  <i data-lucide="skip-back" width="16" height="16" aria-hidden="true"></i>
-                  <span>上一首</span>
-                </button>
-                <button type="button" id="btn-play-toggle" class="btn-neon" onclick="togglePlay()">
-                  <span id="icon-play-wrap" style="display:inline-flex;"><i data-lucide="play" width="16" height="16" aria-hidden="true"></i></span>
-                  <span id="icon-pause-wrap" style="display:none;"><i data-lucide="pause" width="16" height="16" aria-hidden="true"></i></span>
-                  <span id="btn-play-label">播放試聽</span>
-                </button>
-                <button type="button" class="btn-neon is-cyan" onclick="nextTrack()" aria-label="下一首曲目">
-                  <span>下一首</span>
-                  <i data-lucide="skip-forward" width="16" height="16" aria-hidden="true"></i>
-                </button>
-              </div>
-
-              <div style="display:flex; align-items:center; gap:var(--space-sm); min-width:160px;">
-                <label for="volume-slider" style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant);">VOL</label>
-                <input
-                  type="range"
-                  id="volume-slider"
-                  class="neon-range"
-                  min="0"
-                  max="100"
-                  value="70"
-                  oninput="setPlayerVolume(this.value)"
-                >
-                <span id="volume-readout" style="font-family:var(--font-label); font-size:0.75rem; color:var(--secondary); min-width:34px;">70%</span>
-              </div>
-            </div>
-
-            <p id="player-story-note" style="margin:0; font-size:0.9rem; color:var(--on-surface-variant); border-top:1px solid var(--outline-variant); padding-top:var(--space-sm);">
-              載入樂曲故事中…
-            </p>
-          </div>
-
-          <aside class="player-playlist" aria-label="精選試聽曲目清單">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-              <h3 style="margin:0; font-family:var(--font-headline); font-size:1.1rem;">精選試聽曲目（8 首代表作）</h3>
-              <span class="tag-badge is-pink">WEB AUDIO SYNTH</span>
-            </div>
-            <div id="playlist-container" class="playlist-list"></div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 04. CHRONOLOGY & AWARDS -->
-      <section id="history" class="reveal-block" aria-labelledby="history-heading">
-        <div class="section-head">
-          <p class="kicker"><span>04 // CHRONICLE 2015–2026 &amp; HONORS</span></p>
-          <h2 id="history-heading" class="section-title">十年編年史與榮譽紀錄：從下北澤走向橫濱 K-Arena</h2>
-          <p class="section-lead">
-            每張專輯與巡迴都是一次蛻變——從獨立音樂圈的草根現場，到主流舞台的加冕時刻。
-          </p>
-        </div>
-
-        <div class="history-split">
-          <div class="timeline-list">
-            <article class="timeline-item">
-              <span class="timeline-year">2015 // FORMATION</span>
-              <h3>東京成立與 Live House 起步</h3>
-              <p>PΛPER CROWN 於東京正式成軍，憑藉極具感染力的現場互動與朗朗上口的旋律，迅速在獨立音樂圈聚集第一批死忠 Crownies。</p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2016 // DEBUT MINI ALBUM</span>
-              <h3>《White Noise》發行與首次東京巡演</h3>
-              <p>8 月發行首張迷你專輯《White Noise》（收錄《Static》、《Daylight Echo》），登上獨立排行榜佳績；12 月於 Shibuya WWW、下北澤 Shelter 等場館完成首巡。</p>
-            </article>
-
-            <article class="timeline-item is-milestone">
-              <span class="timeline-year">2018 // MAJOR BREAKTHROUGH</span>
-              <h3>首張正規專輯《Paper Crown, Real King》與涉谷秒殺</h3>
-              <p>3 月發行正規一輯跨足主流市場，並於東京 Zepp DiverCity、大阪 Namba Hatch、名古屋 Diamond Hall 舉辦大型專場，東京最終場門票秒殺。</p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2021 // FESTIVAL MAIN STAGE</span>
-              <h3>登上 ROCK IN JAPAN 主舞台＆聖誕數位單曲</h3>
-              <p>首次受邀站上國營日立海濱公園 ROCK IN JAPAN FESTIVAL 主舞台；12 月 25 日發行首張數位單曲《Paper Snow &amp; Silver Crown》。</p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2023 // ACOUSTIC INTIMACY</span>
-              <h3>《Midnight Stroll》與 Billboard Live 木貝斯首秀</h3>
-              <p>11 月發行內省抒情取向的《Midnight Stroll》，並於東京、大阪 Billboard Live 舉辦近距離不插電演出，玲司首次公開彈奏木貝斯驚豔全場。</p>
-            </article>
-
-            <article class="timeline-item">
-              <span class="timeline-year">2025 // ELECTRONIC EVOLUTION</span>
-              <h3>《Kaleidoscope》獲獎與電子元素 Live 嘗試</h3>
-              <p>6 月發行觀察社會與人際張力的《Kaleidoscope》，奪得 Japan Gold Disc Award 優秀作品賞；10–11 月巡演首度將電子音色融入搖滾現場。</p>
-            </article>
-
-            <article class="timeline-item is-milestone">
-              <span class="timeline-year">2026 // CORONATION YEAR</span>
-              <h3>《Iron Vow》加冕宣言、百萬單曲與正規二輯《PRISM》</h3>
-              <p>1 月推出象徵鋼鐵誓言的《Iron Vow》；接連以《Velvet Secret》（暗治巧克力廣告曲）、《Star-Crossed Frequency》（首日破百萬串流）與《青嵐のアーチ》（甲子園主題曲）席捲榜單，9 月正式發行《PRISM》並於 12 月啟程全國 12 場大型巡迴。</p>
-            </article>
-          </div>
-
-          <aside aria-label="重要音樂獎項紀錄">
-            <div class="neon-panel is-cyan" style="margin-bottom: var(--space-lg);">
-              <h3 style="margin:0 0 var(--space-sm) 0; font-family:var(--font-headline);">歷年音樂獎項紀錄</h3>
-              <p style="margin:0 0 var(--space-md) 0; font-size:0.9rem; color:var(--on-surface-variant);">
-                從獨立時期的地域肯定，到影像美學與黃金唱片大獎的正式認證。
-              </p>
-              <div class="table-wrap">
-                <table class="hud-table">
-                  <thead>
-                    <tr>
-                      <th>年份</th>
-                      <th>獎項 / 類別</th>
-                      <th>作品</th>
-                      <th>結果</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>2017</td>
-                      <td>CD Shop Awards<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">関東ブロック賞</span></td>
-                      <td>《White Noise》</td>
-                      <td><span class="tag-badge">入圍</span></td>
-                    </tr>
-                    <tr>
-                      <td>2018</td>
-                      <td>J-WAVE AWARDS<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">最佳新人獎</span></td>
-                      <td>—</td>
-                      <td><span class="tag-badge">提名</span></td>
-                    </tr>
-                    <tr class="is-winner">
-                      <td>2019</td>
-                      <td>M-ON! MUSIC Awards<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">最佳獨立樂團</span></td>
-                      <td>—</td>
-                      <td><span class="tag-badge is-yellow">獲獎</span></td>
-                    </tr>
-                    <tr class="is-winner">
-                      <td>2019</td>
-                      <td>Space Shower Music Awards<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">最佳搖滾音樂錄影帶</span></td>
-                      <td>《REBELLION》</td>
-                      <td><span class="tag-badge is-yellow">獲獎</span></td>
-                    </tr>
-                    <tr>
-                      <td>2024</td>
-                      <td>Japan Gold Disc Award<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">年度最佳樂團</span></td>
-                      <td>—</td>
-                      <td><span class="tag-badge">提名</span></td>
-                    </tr>
-                    <tr class="is-winner">
-                      <td>2025</td>
-                      <td>Japan Gold Disc Award<br><span style="color:var(--on-surface-variant); font-size:0.8rem;">優秀作品賞</span></td>
-                      <td>《Kaleidoscope》</td>
-                      <td><span class="tag-badge is-yellow">獲獎</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="neon-panel is-neutral">
-              <span class="kicker" style="margin-bottom:var(--space-xs);">DIGITAL SINGLES ARCHIVE</span>
-              <h3 style="margin:0 0 var(--space-sm) 0; font-family:var(--font-headline); font-size:1.1rem;">話題數位單曲一覽</h3>
-              <ul style="margin:0; padding-left:1.2rem; display:grid; gap:var(--space-xs); font-size:0.9rem; color:var(--on-surface-variant);">
-                <li><strong style="color:var(--on-surface);">2021.12.25</strong> — 《Paper Snow &amp; Silver Crown》（首張數位單曲）</li>
-                <li><strong style="color:var(--on-surface);">2026.02.14</strong> — 《Velvet Secret》（暗治巧克力代言廣告主題曲）</li>
-                <li><strong style="color:var(--on-surface);">2026.07.07</strong> — 《Star-Crossed Frequency》（首日串流突破百萬）</li>
-                <li><strong style="color:var(--on-surface);">2026.07.22</strong> — 《青嵐のアーチ》（當年度甲子園主題曲）</li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- 05. DISCOGRAPHY & LIVE TOUR -->
-      <section id="discography" class="reveal-block" aria-labelledby="disco-heading">
-        <div class="section-head">
-          <p class="kicker"><span>05 // COMPLETE DISCOGRAPHY &amp; LIVE ARCHIVE</span></p>
-          <h2 id="disco-heading" class="section-title">完整作品目錄與現場巡演情報</h2>
-          <p class="section-lead">
-            按發行形式篩選探索 PΛPER CROWN 全數正規專輯與迷你專輯曲目，並查閱 2026–27《PRISM》全國巡演日程。
-          </p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="專輯類型篩選">
-          <button type="button" class="btn-neon is-active" onclick="filterDiscography('all', this)">全部發行（6 張）</button>
-          <button type="button" class="btn-neon is-cyan" onclick="filterDiscography('full', this)">正規專輯（2 張）</button>
-          <button type="button" class="btn-neon is-cyan" onclick="filterDiscography('mini', this)">迷你專輯（4 張）</button>
-        </div>
-
-        <div id="discography-grid" class="disco-grid"></div>
-
-        <!-- Live History & 2026-27 PRISM Tour -->
-        <div style="margin-top: var(--space-2xl);">
-          <h3 style="font-family:var(--font-headline); font-size:1.45rem; margin:0 0 var(--space-md) 0;">
-            歷代巡迴與 2026–27《PRISM》全國 12 場公演日程
-          </h3>
-
-          <div class="tour-grid">
-            <div class="table-wrap">
-              <table class="hud-table">
-                <thead>
-                  <tr>
-                    <th>年份</th>
-                    <th>巡迴 / 音樂祭名稱</th>
-                    <th>主要場地</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>2016</td>
-                    <td>Live Tour 2016 "White Noise"</td>
-                    <td>Shibuya WWW、Shibuya O-WEST、下北澤 Shelter、新宿 LOFT</td>
-                  </tr>
-                  <tr>
-                    <td>2018</td>
-                    <td>Live Tour "Paper Crown, Real King"</td>
-                    <td>東京 Zepp DiverCity、大阪 Namba Hatch、名古屋 Diamond Hall</td>
-                  </tr>
-                  <tr>
-                    <td>2021</td>
-                    <td>ROCK IN JAPAN FESTIVAL 2021</td>
-                    <td>國營日立海濱公園（主舞台）</td>
-                  </tr>
-                  <tr>
-                    <td>2023</td>
-                    <td>Acoustic Live "Midnight Stroll"</td>
-                    <td>東京 Billboard Live TOKYO、大阪 Billboard Live OSAKA</td>
-                  </tr>
-                  <tr>
-                    <td>2025</td>
-                    <td>Live Tour 2025 "Kaleidoscope"</td>
-                    <td>東京 Zepp Haneda、福岡、愛知、大阪、北海道 Zepp Sapporo</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="neon-panel">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md); flex-wrap:wrap;">
-                <h4 style="margin:0; font-family:var(--font-headline); font-size:1.1rem;">
-                  PΛPER CROWN Live Tour 2026-27 "PRISM"
-                </h4>
-                <span class="tag-badge is-pink">2026.12 — 2027.02</span>
-              </div>
-              <div class="tour-stop-list">
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">12.05 (六)</span>
-                  <span class="tour-stop-venue">北海道 Zepp Sapporo</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">12.12 (六)</span>
-                  <span class="tour-stop-venue">仙台 SENDAI GIGS</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">12.19 (六)</span>
-                  <span class="tour-stop-venue">福岡 Zepp Fukuoka</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">12.27 (日)</span>
-                  <span class="tour-stop-venue">廣島 CLUB QUATTRO</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">01.09 (六)</span>
-                  <span class="tour-stop-venue">名古屋 Zepp Nagoya</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">01.11 (一)</span>
-                  <span class="tour-stop-venue">大阪 Zepp Osaka Bayside</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">01.16 (六)</span>
-                  <span class="tour-stop-venue">金澤 EIGHT HALL</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">01.23 (六)</span>
-                  <span class="tour-stop-venue">沖繩 Output</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">01.30 (六)</span>
-                  <span class="tour-stop-venue">東京 Zepp Haneda</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">02.05 (五)</span>
-                  <span class="tour-stop-venue">新潟 LOTS</span>
-                </div>
-                <div class="tour-stop-chip">
-                  <span class="tour-stop-date">02.13 (六)</span>
-                  <span class="tour-stop-venue">高松 festhalle</span>
-                </div>
-                <div class="tour-stop-chip is-finale">
-                  <span class="tour-stop-date">02.20 (六) // FINAL</span>
-                  <span class="tour-stop-venue">橫濱 K-Arena Yokohama</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- FOOTER & OFFICIAL CHANNELS (Plain text / Copy-safe in sandbox) -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div>
-          <strong style="font-family:var(--font-headline); font-size:1.1rem; color:var(--on-surface);">
-            PΛPER CROWN // OFFICIAL PUBLIC SHOWCASE
-          </strong>
-          <p style="margin:var(--space-xs) 0 0 0; font-size:0.88rem; color:var(--on-surface-variant); max-width:52ch;">
-            所屬唱片公司：Re:Light Records ／ 經紀公司：Pulse Creative。本頁面僅供樂迷與大眾公開瀏覽，資料源自 PΛPER CROWN 樂團公開檔案與成員設定集。
-          </p>
-        </div>
-
-        <div>
-          <span class="kicker">OFFICIAL CHANNELS <span class="kicker-zh">（點擊可複製帳號識別）</span></span>
-          <div class="channel-list">
-            <button type="button" class="channel-chip" onclick="copyChannel('www.papercrown.jp')">
-              <i data-lucide="globe" width="15" height="15" aria-hidden="true"></i>
-              <span>www.papercrown.jp</span>
-            </button>
-            <button type="button" class="channel-chip" onclick="copyChannel('@PΛPERCROWN_PR')">
-              <i data-lucide="at-sign" width="15" height="15" aria-hidden="true"></i>
-              <span>X: @PΛPERCROWN_PR</span>
-            </button>
-            <button type="button" class="channel-chip" onclick="copyChannel('papercrown_official')">
-              <i data-lucide="camera" width="15" height="15" aria-hidden="true"></i>
-              <span>IG: papercrown_official</span>
-            </button>
-            <button type="button" class="channel-chip" onclick="copyChannel('PΛPER CROWN Official')">
-              <i data-lucide="youtube" width="15" height="15" aria-hidden="true"></i>
-              <span>YT: PΛPER CROWN Official</span>
-            </button>
-          </div>
-          <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+        <div class="spray-tag-caption">
+          <span class="tag-badge is-pink">流行搖滾</span>
+          <span class="tag-badge is-cyan">獨立搖滾</span>
+          <span class="tag-badge is-gold">Acoustic Rock</span>
         </div>
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <!-- Key Figures -->
+    <section aria-label="樂團關鍵里程指標">
+      <div class="figures-grid">
+        <div class="figure-tile reveal-item">
+          <span class="figure-label">FOUNDED IN TOKYO</span>
+          <span class="figure-value neon-pink">2015</span>
+          <span class="figure-caption">東京 Live House 起步，歷時 11 年跨足大型巨蛋體育館</span>
+        </div>
+        <div class="figure-tile is-cyan reveal-item">
+          <span class="figure-label">DISCOGRAPHY ARCHIVE</span>
+          <span class="figure-value neon-cyan">6 張專輯</span>
+          <span class="figure-caption">4 張迷你專輯 ＋ 2 張完整正規專輯 ＋ 4 首數位單曲</span>
+        </div>
+        <div class="figure-tile reveal-item">
+          <span class="figure-label">DAY-1 STREAMING RECORD</span>
+          <span class="figure-value neon-gold">1,000,000+</span>
+          <span class="figure-caption">2026 七夕單曲《Star-Crossed Frequency》首日串流突破百萬</span>
+        </div>
+        <div class="figure-tile is-cyan reveal-item">
+          <span class="figure-label">AWARDS WON</span>
+          <span class="figure-value">3 座大獎</span>
+          <span class="figure-caption">橫掃 M-ON!、Space Shower 與 Japan Gold Disc Award</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Band Origin & Interactive Timeline -->
+    <section id="story" class="section-block">
+      <div class="section-header">
+        <span class="kicker kicker-latin">01 // BAND ORIGIN &amp; CHRONICLE</span>
+        <h2 class="section-title">從便利商店的「紙皇冠」玩笑，走向 K-Arena 的音樂王國</h2>
+      </div>
+
+      <div class="origin-split">
+        <article class="neon-panel reveal-item">
+          <h3 class="neon-gold" style="margin-bottom: var(--space-sm);">團名與「Λ」代號的誕生</h3>
+          <p class="muted">
+            高中時期的佐久間智樹與篠原玲司在放學後，一邊吃著便利商店的炸物，一邊聊著「反叛」。智樹笑稱他們這些平凡少年戴著紙做的皇冠（Paper Crown），要用音樂反抗無聊且充滿框架的世界。刻意將字母 A 替換為希臘字母「Λ」（Lambda），讓字形宛如神祕組織的暗號，正中兩人心中那份酷勁與叛逆決心。
+          </p>
+        </article>
+        <article class="neon-panel is-cyan reveal-item">
+          <h3 class="neon-cyan" style="margin-bottom: var(--space-sm);">髮廊偶遇的最後一塊拼圖</h3>
+          <p class="muted">
+            高中畢業後仍持續創作的智樹與玲司，在 2015 年造訪髮廊做造型時，與當時擔任髮型師助理的東雲瑛二因音樂一拍即合。瑛二極具磁性的嗓音與成熟舞台氣場，完美補齊了樂團最後一塊拼圖。由玲司主導細膩內斂的詞曲創作，再與智樹、瑛二共同編曲，正式開啟 PΛPER CROWN 的獨立與主流征途。
+          </p>
+        </article>
+      </div>
+
+      <div class="timeline-shell">
+        <div class="timeline-tabs" role="tablist" aria-label="PΛPER CROWN 樂團編年史">
+          <button type="button" class="timeline-btn is-active" onclick="selectTimeline('2015', this)">
+            <span class="timeline-year">2015</span>
+            <span>東京成立・Live House 起步</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2016', this)">
+            <span class="timeline-year">2016</span>
+            <span>首張迷你專輯《White Noise》</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2018', this)">
+            <span class="timeline-year">2018</span>
+            <span>主流出道《Paper Crown, Real King》</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2021', this)">
+            <span class="timeline-year">2021</span>
+            <span>ROCK IN JAPAN 主舞台與聖誕單曲</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2023', this)">
+            <span class="timeline-year">2023</span>
+            <span>《Midnight Stroll》木貝斯初披露</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2025', this)">
+            <span class="timeline-year">2025</span>
+            <span>《Kaleidoscope》融入電子聲響</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectTimeline('2026', this)">
+            <span class="timeline-year">2026</span>
+            <span>《Iron Vow》加冕與《PRISM》大爆發</span>
+          </button>
+        </div>
+
+        <div id="timeline-detail-panel" class="neon-panel timeline-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Members -->
+    <section id="members" class="section-block">
+      <div class="section-header">
+        <span class="kicker kicker-latin">02 // CORE MEMBERS &amp; SUPPORT MUSICIANS</span>
+        <h2 class="section-title">王國的構築者</h2>
+        <p class="muted">在華麗與街頭霓虹的舞台背後，每個人都守著屬於自己的重量與秘密。切換下方分頁，探索三位核心成員的公開檔案、日常習慣與深夜獨白。</p>
+      </div>
+
+      <div class="members-grid">
+        <!-- 東雲瑛二 -->
+        <article class="member-card reveal-item">
+          <div class="member-photo-wrap">
+            <img src="https://images.plurk.com/rnnLVJ6Gn8E6JecGV3tXz.png" alt="主唱 東雲瑛二">
+            <div class="member-role-bar">
+              <span class="tag-badge is-pink">VOCAL 主唱</span>
+              <span class="kicker-latin" style="font-family: var(--font-label); font-size: 0.75rem;">ESFP</span>
+            </div>
+          </div>
+          <div class="member-body">
+            <div class="member-name-row">
+              <h3 class="member-name">東雲瑛二</h3>
+              <span class="member-romaji">Shinonome Eiji</span>
+            </div>
+            <dl class="member-specs">
+              <dt>生日 / 年齡</dt><dd>1993.11.02（32 歲・天蠍座）</dd>
+              <dt>身高</dt><dd>179 cm</dd>
+              <dt>樂團職責</dt><dd>主唱・歌詞潤飾・旋律定稿</dd>
+              <dt>視覺特徵</dt><dd>微捲及肩中長髮・淺灰雙眸</dd>
+            </dl>
+            <p class="muted">
+              樂團中最年長的成熟支柱，原為髮廊髮型師助理。擁有慵懶磁性的嗓音與過人的商業手腕，能輕易化解尷尬並稱呼團員「小智」「小玲」；熱愛手沖咖啡、黑白老電影與小眾香水，對美感有著近乎潔癖的堅持。
+            </p>
+            <div class="member-story-toggle">
+              <button type="button" class="btn-neon" onclick="toggleMemberDrawer('eiji', this)" aria-expanded="false">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>閱讀《界線》與角色側寫</span>
+              </button>
+              <div id="drawer-eiji" class="member-story-drawer" hidden>
+                <p><strong>《界線》：</strong>外人眼裡他風流不羈、遊刃有餘，總用「讓身邊的人感到舒服」維持恰當距離；唯有把玩著銀色打火機的獨處夜晚，他才明白那份溫柔只是自我保護的盔甲。唯有對智樹與玲司，他願意真正卸下防備，用歌聲替彼此築起希望。</p>
+                <p><strong>語言特徵：</strong>「小智，放輕鬆點嘛。這些數字只是數字，真正重要的是我們的音樂。」</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 佐久間智樹 -->
+        <article class="member-card is-gold reveal-item">
+          <div class="member-photo-wrap">
+            <img src="https://images.plurk.com/1zI22GvILyXrpfzbaZ2tqh.png" alt="吉他手 佐久間智樹">
+            <div class="member-role-bar">
+              <span class="tag-badge is-gold">GUITAR &amp; VISUAL</span>
+              <span class="kicker-latin" style="font-family: var(--font-label); font-size: 0.75rem;">ENFP</span>
+            </div>
+          </div>
+          <div class="member-body">
+            <div class="member-name-row">
+              <h3 class="member-name">佐久間智樹</h3>
+              <span class="member-romaji">Sakuma Tomoki</span>
+            </div>
+            <dl class="member-specs">
+              <dt>生日 / 年齡</dt><dd>1996.05.15（29 歲・金牛座）</dd>
+              <dt>身高</dt><dd>177 cm</dd>
+              <dt>樂團職責</dt><dd>吉他 Riff・編曲・全視覺設計</dd>
+              <dt>視覺特徵</dt><dd>微翹棕色短髮・明亮琥珀眼</dd>
+            </dl>
+            <p class="muted">
+              成長於熱鬧家庭餐廳的樂團發動機，畢業於美術設計科系並一手包辦樂團所有視覺識別與專輯設計。是限量球鞋收藏家與社群溝通橋樑；總把焦慮藏在「超讚的！」開朗笑聲背後，渴望在音樂中被當作真正可靠的男人看待。
+            </p>
+            <div class="member-story-toggle">
+              <button type="button" class="btn-neon" onclick="toggleMemberDrawer('tomoki', this)" aria-expanded="false">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>閱讀《渴望》與角色側寫</span>
+              </button>
+              <div id="drawer-tomoki" class="member-story-drawer" hidden>
+                <p><strong>《渴望》：</strong>在咖啡座被粉絲笑著摸頭誇「像弟弟一樣可愛」時，他習慣性地摸著後頸掩飾僵硬，手指緊握口袋裡的吉他撥片。直到收到玲司傳來「練習。」的簡訊，背起吉他的瞬間，他才回到那個不需要扮演吉祥物、只靠和弦說話的佐久間智樹。</p>
+                <p><strong>語言特徵：</strong>「聽聽看這段！超有畫面感的吧？像是衝出迷霧，看到黎明曙光那樣！」</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 篠原玲司 -->
+        <article class="member-card is-cyan reveal-item">
+          <div class="member-photo-wrap">
+            <img src="https://images.plurk.com/55eLwKiNa7x57ELetdXAKL.png" alt="貝斯手 篠原玲司">
+            <div class="member-role-bar">
+              <span class="tag-badge is-cyan">BASS &amp; SONGWRITER</span>
+              <span class="kicker-latin" style="font-family: var(--font-label); font-size: 0.75rem;">ISFP</span>
+            </div>
+          </div>
+          <div class="member-body">
+            <div class="member-name-row">
+              <h3 class="member-name">篠原玲司</h3>
+              <span class="member-romaji">Shinohara Reiji</span>
+            </div>
+            <dl class="member-specs">
+              <dt>生日 / 年齡</dt><dd>1995.01.25（30 歲・水瓶座）</dd>
+              <dt>身高</dt><dd>181 cm</dd>
+              <dt>樂團職責</dt><dd>貝斯・核心詞曲創作</dd>
+              <dt>視覺特徵</dt><dd>微亂黑髮小馬尾・墨綠雙眸</dd>
+            </dl>
+            <p class="muted">
+              大學曾在獨立唱片行打工，個性寡言沉穩卻觀察力敏銳，不擅甜言蜜語而習慣以行動守護夥伴。喜愛演出後的冰涼啤酒、老舊黑膠、深夜騎機車在無人街道兜風與貓咪；貝斯深沉的嗡鳴聲是他與世界溝通的唯一語言。
+            </p>
+            <div class="member-story-toggle">
+              <button type="button" class="btn-neon is-cyan" onclick="toggleMemberDrawer('reiji', this)" aria-expanded="false">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>閱讀《無聲》與角色側寫</span>
+              </button>
+              <div id="drawer-reiji" class="member-story-drawer" hidden>
+                <p><strong>《無聲》：</strong>面對外界毫無根據的流言，他選擇沉默，因為言語太脆弱，承載不了靈魂重量。在月光灑落的公寓裡，他撥動貝斯弦、在泛黃筆記本寫下真實的詞句——他知道這首歌會由智樹賦予生命、由瑛二唱出溫度，在安靜的夜裡為自己戴上無形的王冠。</p>
+                <p><strong>語言特徵：</strong>「嗯。」「這樣比較好。」「……好。」</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Support Musicians -->
+      <div class="support-grid">
+        <div class="neon-panel reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <h3>野村 翔太 <span class="member-romaji">Nomura Shota</span></h3>
+            <span class="tag-badge is-pink">SUPPORT DRUMS</span>
+          </div>
+          <p class="muted">前獨立樂團「LOUD WAVES」成員，以強勁且精準的節奏控制力聞名，擔任 PΛPER CROWN 現場演出的鼓組核心。</p>
+        </div>
+        <div class="neon-panel is-cyan reveal-item">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <h3>高橋 大貴 <span class="member-romaji">Takahashi Daiki</span></h3>
+            <span class="tag-badge is-cyan">SUPPORT KEYBOARD</span>
+          </div>
+          <p class="muted">前電子流行樂團「SYNTHIA」核心成員，負責編曲與現場鍵盤演奏，自 2025 年《Kaleidoscope》起為現場注入電子空間感。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Discography & Built-in Audio Player -->
+    <section id="discography" class="section-block">
+      <div class="section-header">
+        <span class="kicker kicker-latin">03 // DISCOGRAPHY &amp; BUILT-IN AUDIO PLAYER</span>
+        <h2 class="section-title">歷年音樂作品</h2>
+        <p class="muted">
+          收錄樂團 2016–2026 全數迷你專輯、正規專輯與數位單曲。點選任意曲目即可透過內建合聲／搖滾合成試聽引擎即時聆聽專屬旋律與律動，並可複製對應 Box 檔案庫試聽位置。
+        </p>
+      </div>
+
+      <!-- Built-in Audio Preview Player -->
+      <div class="audio-console" role="region" aria-label="PΛPER CROWN 內建音訊試聽播放器">
+        <div class="console-track-info">
+          <div class="console-now-playing">
+            <span id="player-status-badge" class="tag-badge is-pink">STANDBY</span>
+            <span id="player-album-badge" class="tag-badge is-cyan">《Paper Crown, Real King》</span>
+            <span id="player-bpm-badge" class="tag-badge is-gold">132 BPM</span>
+          </div>
+          <h3 id="player-track-title" class="console-title">REBELLION</h3>
+          <p id="player-track-desc" class="muted" style="font-size: 0.9rem;">
+            2018 主流出道代表作・Space Shower 最佳搖滾 MV 獲獎曲｜強勁吉他破音 Riff 與貝斯驅動
+          </p>
+
+          <div class="console-controls">
+            <button type="button" class="btn-neon is-cyan" onclick="prevTrack()" aria-label="上一首">
+              <i data-lucide="skip-back" aria-hidden="true"></i>
+              <span>上一首</span>
+            </button>
+            <button type="button" id="player-toggle-btn" class="btn-neon" onclick="togglePlayCurrent()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span id="player-toggle-label">播放試聽</span>
+            </button>
+            <button type="button" class="btn-neon is-cyan" onclick="nextTrack()" aria-label="下一首">
+              <i data-lucide="skip-forward" aria-hidden="true"></i>
+              <span>下一首</span>
+            </button>
+            <div style="display: flex; align-items: center; gap: var(--space-sm); margin-left: auto; min-width: 140px;">
+              <label for="player-volume" style="font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">VOL</label>
+              <input type="range" id="player-volume" class="range-neon" min="0" max="100" value="75" oninput="setPlayerVolume(this.value)" aria-label="音量調整">
+            </div>
+          </div>
+
+          <div class="console-progress-row">
+            <span id="player-time-current" class="console-time">0:00</span>
+            <input type="range" id="player-seek" class="range-neon" min="0" max="32" value="0" oninput="seekPreview(this.value)" aria-label="試聽進度">
+            <span id="player-time-total" class="console-time">0:32</span>
+          </div>
+        </div>
+
+        <div class="viz-box">
+          <canvas id="audio-visualizer" aria-label="即時音訊頻譜視覺化"></canvas>
+          <div class="viz-meta-bar">
+            <span id="player-box-file">FILE: PΛPER CROWN-REBELLION.mp3 (4.1 MB)</span>
+            <span id="player-engine-mode">SYNTH: ROCK ENGINE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-row" role="group" aria-label="作品類型篩選">
+        <button type="button" class="btn-neon is-active" onclick="filterDiscography('all', this)">全部作品 (6 專輯 + 4 單曲)</button>
+        <button type="button" class="btn-neon is-cyan" onclick="filterDiscography('full', this)">完整正規專輯 (2)</button>
+        <button type="button" class="btn-neon is-cyan" onclick="filterDiscography('mini', this)">迷你專輯 EP (4)</button>
+        <button type="button" class="btn-neon is-cyan" onclick="filterDiscography('single', this)">數位單曲 (4)</button>
+      </div>
+
+      <!-- Albums & EPs Grid -->
+      <div id="albums-container" class="discography-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Digital Singles -->
+      <div id="singles-section" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <h3 style="font-size: var(--subhead-size);">歷年數位單曲 Digital Singles</h3>
+        <div id="singles-container" class="singles-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Live Tours & Awards -->
+    <section id="live-awards" class="section-block">
+      <div class="section-header">
+        <span class="kicker kicker-latin">04 // LIVE TOURS &amp; MUSIC AWARDS</span>
+        <h2 class="section-title">巡迴現場足跡與音樂獎項榮耀</h2>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="巡演年份切換">
+        <button type="button" class="btn-neon is-active" onclick="selectTourEra('2026', this)">2026–27 "PRISM"</button>
+        <button type="button" class="btn-neon is-cyan" onclick="selectTourEra('2025', this)">2025 "Kaleidoscope"</button>
+        <button type="button" class="btn-neon is-cyan" onclick="selectTourEra('2023', this)">2023 Acoustic "Midnight Stroll"</button>
+        <button type="button" class="btn-neon is-cyan" onclick="selectTourEra('archive', this)">2016–2021 歷年經典現場</button>
+      </div>
+
+      <div id="tour-detail-box" class="neon-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md);">
+        <h3 style="font-size: var(--subhead-size);">歷年獎項與入圍紀錄（2017–2025）</h3>
+        <div class="data-table-wrap">
+          <table class="neon-table">
+            <thead>
+              <tr>
+                <th>年份</th>
+                <th>獎項名稱</th>
+                <th>入圍 / 獲獎類別</th>
+                <th>提名作品</th>
+                <th>結果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2017</td>
+                <td>CD Shop Awards</td>
+                <td>関東ブロック賞</td>
+                <td>《White Noise》</td>
+                <td><span class="tag-badge">入圍</span></td>
+              </tr>
+              <tr>
+                <td>2018</td>
+                <td>J-WAVE AWARDS</td>
+                <td>最佳新人獎</td>
+                <td>—</td>
+                <td><span class="tag-badge">提名</span></td>
+              </tr>
+              <tr class="is-win">
+                <td>2019</td>
+                <td>M-ON! MUSIC Awards</td>
+                <td>最佳獨立樂團</td>
+                <td>—</td>
+                <td><span class="tag-badge is-gold">獲獎</span></td>
+              </tr>
+              <tr class="is-win">
+                <td>2019</td>
+                <td>Space Shower Music Awards</td>
+                <td>最佳搖滾音樂錄影帶</td>
+                <td>《REBELLION》</td>
+                <td><span class="tag-badge is-gold">獲獎</span></td>
+              </tr>
+              <tr>
+                <td>2024</td>
+                <td>Japan Gold Disc Award</td>
+                <td>年度最佳樂團</td>
+                <td>—</td>
+                <td><span class="tag-badge">提名</span></td>
+              </tr>
+              <tr class="is-win">
+                <td>2025</td>
+                <td>Japan Gold Disc Award</td>
+                <td>優秀作品賞</td>
+                <td>《Kaleidoscope》</td>
+                <td><span class="tag-badge is-gold">獲獎</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <span class="kicker kicker-latin">PΛPER CROWN ARCHIVE // EST. 2015 TOKYO</span>
+        <h3 style="font-size: var(--subhead-size);">PΛPER CROWN（紙冠／王冠）</h3>
+        <p class="muted" style="font-size: 0.9rem;">
+          音樂類型：流行搖滾、獨立搖滾、Acoustic Rock｜活躍年代：2015 年–至今<br>
+          唱片公司：Re:Light Records｜經紀公司：Pulse Creative｜粉絲名：Crownies（クラウニーズ／クラウニ）
+        </p>
+      </div>
+
+      <div class="channel-list" aria-label="官方社群頻道資訊">
+        <div class="channel-item">
+          <span class="figure-label">WEBSITE</span>
+          <span class="box-code">www.papercrown.jp</span>
+        </div>
+        <div class="channel-item">
+          <span class="figure-label">X (TWITTER)</span>
+          <span class="box-code">@PΛPERCROWN_PR</span>
+        </div>
+        <div class="channel-item">
+          <span class="figure-label">INSTAGRAM</span>
+          <span class="box-code">papercrown_official</span>
+        </div>
+        <div class="channel-item">
+          <span class="figure-label">YOUTUBE</span>
+          <span class="box-code">PΛPER CROWN Official</span>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script>
     // =========================================================================
-    // 1. IMAGE FALLBACK HANDLER
+    // 1. Source Data (Template literals used throughout to avoid quote errors)
     // =========================================================================
-    function handleImgFallback(imgEl, label) {
-      if (!imgEl) return;
-      imgEl.style.display = 'none';
-      const parent = imgEl.parentElement;
-      if (!parent) return;
-      const fallback = parent.querySelector('.img-fallback-badge');
-      if (fallback) {
-        fallback.style.display = 'flex';
-        fallback.textContent = label || 'PΛPER CROWN';
-      }
-    }
-
-    // =========================================================================
-    // 2. MEMBER DOSSIER DATA & TAB SWITCHING
-    // =========================================================================
-    const MEMBER_DOSSIERS = {
-      eiji: {
-        profile: `<p style="margin:0 0 0.5rem 0;"><strong>性格定位：</strong>團內最年長的主唱，負責歌詞潤飾與旋律最終定稿。外表成熟圓融、遊刃有餘，擅長處理商業合作與粉絲互動，內心卻畫有極為清晰的個人界線。</p><p style="margin:0;"><strong>外貌氣質：</strong>微捲慵懶及肩中長髮向後梳，露出深邃眉眼與淺灰色細長眼眸，散發成熟頹廢美感與時尚氣息。</p>`,
-        habits: `<p style="margin:0 0 0.5rem 0;"><strong>口頭禪與稱呼：</strong>語氣從容帶磁性，常用「嘛」「啊」，習慣稱呼隊友「小智」「小玲」。專注時會不經意舔唇、輕摸下巴或撩撥瀏海（髮廊助理時期的職業習慣）。</p><p style="margin:0;"><strong>喜好與潔癖：</strong>熱愛手沖咖啡研磨過程、深夜老黑白電影與小眾香水；對美感有潔癖，厭惡粗糙與不協調，也絕不允許他人過度窺探私生活。</p>`,
-        inner: `<blockquote class="member-quote-box">「有些美好的東西，應該停留在最完美的時刻，妳不覺得嗎？」</blockquote><p style="margin:0;">習慣用溫柔築起高牆，將真實情緒留給深夜咖啡與手中轉動的銀色打火機。唯有面對智樹與玲司，他才願意卸下濾鏡，用歌聲為夥伴創造希望。</p>`
+    const TIMELINE_DATA = {
+      '2015': {
+        year: `2015 年`,
+        badge: `ORIGIN // TOKYO`,
+        title: `PΛPER CROWN 正式成軍，東京 Live House 點燃火種`,
+        summary: `高中時期便組成雙人樂團的佐久間智樹與篠原玲司，在東京髮廊遇見當時擔任髮型師助理的東雲瑛二。瑛二極具磁性的嗓音補足了最後一塊拼圖，三人正式定名為 PΛPER CROWN，並開始在東京各大 Live House 演出，累積第一批「Crownies」。`,
+        highlights: [
+          `主唱東雲瑛二、吉他手佐久間智樹、貝斯手篠原玲司三人體制確立`,
+          `以「紙做的皇冠」象徵用音樂對抗框架、建立無謊言的王國`
+        ]
       },
-      tomoki: {
-        profile: `<p style="margin:0 0 0.5rem 0;"><strong>性格定位：</strong>樂團的發動機與視覺總監，負責主要編曲、吉他 Riff 與全部視覺設計。外表像樂觀陽光的開心果，內心其實背負著對樂團未來的焦慮與責任感。</p><p style="margin:0;"><strong>外貌氣質：</strong>棕色短髮髮尾自然外翹，明亮琥珀色圓眼，身材結實，熱愛街頭潮流與限量球鞋穿搭。</p>`,
-        habits: `<p style="margin:0 0 0.5rem 0;"><strong>口頭禪與肢體：</strong>語氣輕快常用疊字與問句（「超讚的！你覺得呢？」），緊張焦慮時語速變快，會下意識摸後頸或抓頭髮；講話時肢體豐富，喜歡搭肩拉近距離。</p><p style="margin:0;"><strong>在意的事：</strong>極度珍惜在錄音室與玲司磨合旋律的時光，享受在社群與 Crownies 互動，卻也容易因按讚數或音色不理想而獨自沮喪。</p>`,
-        inner: `<blockquote class="member-quote-box">「聽聽看這段！我寫的時候腦子裡都是夕陽跟海邊，超級青春的啦！」</blockquote><p style="margin:0;">總被當作「可愛弟弟」疼愛讓他感到困惑與挫敗——口袋裡的吉他撥片是他的護身符。只有在練習室裡與瑛二、玲司並肩演奏時，他才是真正有擔當的吉他手佐久間智樹。</p>`
+      '2016': {
+        year: `2016 年`,
+        badge: `DEBUT EP`,
+        title: `首張迷你專輯《White Noise》問世與初次東京巡迴`,
+        summary: `8 月發行首張迷你專輯《White Noise》，收錄《Static》與《Daylight Echo》等曲目，迅速登上獨立音樂排行榜佳績並引發媒體關注。12 月舉辦發行紀念巡演，走訪 Shibuya WWW、Shibuya O-WEST、下北澤 Shelter 與新宿 LOFT。`,
+        highlights: [
+          `2016.08 發行 1st Mini Album《White Noise》（通常盤）`,
+          `2017 年憑本作入圍 CD Shop Awards 関東ブロック賞`
+        ]
       },
-      reiji: {
-        profile: `<p style="margin:0 0 0.5rem 0;"><strong>性格定位：</strong>樂團的音樂基石與主要詞曲作者，擅長用內斂筆觸描繪青春迷惘。話少、不擅言辭與人群應酬，卻是用行動默默守護團員的忠誠支柱。</p><p style="margin:0;"><strong>外貌氣質：</strong>帶凌亂感的黑色中長髮微遮額頭、常綁小馬尾，深邃墨綠色細長眼眸，高挑結實的身形帶著頹廢慵懶感。</p>`,
-        habits: `<p style="margin:0 0 0.5rem 0;"><strong>語言與小動作：</strong>回答簡短沉穩（「嗯。」「好。」「這樣比較好。」），思考時手插牛仔褲口袋或無意識輕撥貝斯弦發出低沉嗡鳴；真正傾聽時才會緩緩直視對方。</p><p style="margin:0;"><strong>喜好與厭惡：</strong>演出後最愛一罐冰啤酒，喜歡老黑膠唱片氣味、深夜獨自騎機車兜風以及貓咪；對音樂以外的嘈雜環境與無意義應酬感到焦慮。</p>`,
-        inner: `<blockquote class="member-quote-box">「……好。」——輕得像羽毛，卻承載著他對音樂的全部堅持。</blockquote><p style="margin:0;">面對外界流言他選擇沉默，因為語言太脆弱。深夜回到堆積著唱片與泛黃筆記本的公寓，撥響貝斯低音，將被壓抑的情感寫成歌詞——用自己的方式在安靜世界裡戴上無形的王冠。</p>`
+      '2018': {
+        year: `2018 年`,
+        badge: `MAJOR DEBUT`,
+        title: `首張正規專輯《Paper Crown, Real King》跨足主流`,
+        summary: `3 月發行收錄 10 首曲目的首張完整正規專輯《Paper Crown, Real King》，正式從獨立音樂圈跨足主流市場。同年舉辦東京 Zepp DiverCity、大阪 Namba Hatch、名古屋 Diamond Hall 大型專場巡迴，涉谷最終場創下門票秒殺紀錄。`,
+        highlights: [
+          `2018.03 發行 1st Full Album《Paper Crown, Real King》`,
+          `2019 年榮獲 M-ON! 最佳獨立樂團與 Space Shower 最佳搖滾 MV（《REBELLION》）`
+        ]
+      },
+      '2021': {
+        year: `2021 年`,
+        badge: `FESTIVAL STAGE`,
+        title: `登上 ROCK IN JAPAN 主舞台與首張聖誕數位單曲`,
+        summary: `首次受邀登上國營日立海濱公園舉辦的國內大型音樂祭「ROCK IN JAPAN FESTIVAL 2021」主舞台，現場氣氛引爆全場。12 月 25 日發行首張數位單曲《Paper Snow & Silver Crown》，獻給一路相伴的 Crownies。`,
+        highlights: [
+          `ROCK IN JAPAN FESTIVAL 2021 主舞台人氣爆棚`,
+          `2021.12.25 發行 1st Digital Single《Paper Snow & Silver Crown》`
+        ]
+      },
+      '2023': {
+        year: `2023 年`,
+        badge: `ACOUSTIC SHIFT`,
+        title: `《Midnight Stroll》內省轉折與木貝斯初登場`,
+        summary: `11 月發行第二張迷你專輯《Midnight Stroll》，展現更內省細膩的夜色聲響。配合作品於東京與大阪 Billboard Live 舉辦親密的不插電巡演，玲司首次在現場公開彈奏木貝斯，令全場樂迷大為驚艷。`,
+        highlights: [
+          `2023.11 發行 2nd Mini Album《Midnight Stroll》`,
+          `Billboard Live TOKYO / OSAKA 不插電專場・玲司木貝斯首演`
+        ]
+      },
+      '2025': {
+        year: `2025 年`,
+        badge: `ELECTRONIC EVOLUTION`,
+        title: `《Kaleidoscope》視角拓寬與首次電子現場融合`,
+        summary: `6 月發行第三張迷你專輯《Kaleidoscope》，創作視角從內心獨白轉向對社會與人際關係的觀察，並榮獲 Japan Gold Disc Award 優秀作品賞。10 至 11 月舉辦首次融合電子元素的大型巡演。`,
+        highlights: [
+          `2025.06 發行 3rd Mini Album《Kaleidoscope》`,
+          `10.18–11.15 橫跨東京、福岡、愛知、大阪、北海道五大都市巡演`
+        ]
+      },
+      '2026': {
+        year: `2026 年`,
+        badge: `CORONATION // PRISM`,
+        title: `《Iron Vow》加冕宣言、三連發單曲與《PRISM》全專`,
+        summary: `1 月以第四張迷你專輯《Iron Vow》宣告鋼鐵般的王者決心；隨後於 2 月推出暗治巧克力廣告曲《Velvet Secret》、7 月 7 日《Star-Crossed Frequency》創下首日百萬串流、7 月 22 日《青嵐のアーチ》獲選甲子園主題曲，並於 9 月集大成發行第二張正規專輯《PRISM》，年底展開橫跨 12 城的巨蛋體育館級巡演！`,
+        highlights: [
+          `2026.01《Iron Vow》→ 2026.09《PRISM》（收錄智樹、玲司、瑛二個人 SOLO 曲）`,
+          `2026.12.05–2027.02.20《PRISM》全國巡演最終站：橫濱 K-Arena Yokohama`
+        ]
       }
     };
 
-    function switchMemberTab(memberKey, tabKey, btnEl) {
-      const dossier = MEMBER_DOSSIERS[memberKey];
-      if (!dossier) return;
-      const panel = document.getElementById(`panel-${memberKey}`);
-      if (panel) {
-        panel.innerHTML = dossier[tabKey] || dossier.profile;
-      }
-      if (btnEl && btnEl.parentElement) {
-        const siblings = btnEl.parentElement.querySelectorAll('.member-tab-btn');
-        siblings.forEach(function (b) {
-          b.classList.remove('is-active');
-        });
-        btnEl.classList.add('is-active');
-      }
-    }
-
-    // =========================================================================
-    // 3. DISCOGRAPHY DATA & FILTERING
-    // =========================================================================
-    const DISCOGRAPHY = [
+    const ALBUMS_DATA = [
       {
-        type: 'full',
-        typeLabel: '2ND FULL ALBUM',
-        date: '2026 年 9 月',
+        id: `prism`,
+        type: `full`,
+        badge: `2ND FULL ALBUM`,
+        accent: `is-pink`,
+        date: `2026 年 9 月`,
         title: `《PRISM》`,
+        specs: `【完全生產限定盤】【初回限定盤】【通常盤】`,
+        boxPath: `app.box.com/s/bupesornw2hjkpxejv7wdo3mnmd9sdeq`,
+        note: `收錄三人各自 SOLO 曲目與 2026 三連發話題單曲的集大成之作`,
         tracks: [
-          `Spectrum (Intro)`,
-          `PRISM`,
-          `青嵐のアーチ`,
-          `Kaleidoscope`,
-          `Nightfall City (智樹 SOLO)`,
-          `Rainy Day's Melody`,
-          `Deep Blue (玲司 SOLO)`,
-          `Star-Crossed Frequency`,
-          `Stray Cat (瑛二 SOLO)`,
-          `Iron Vow`,
-          `Velvet Secret`,
-          `Golden Hour`
-        ],
-        editions: [`完全生產限定盤`, `初回限定盤`, `通常盤`]
+          { id: `prism-1`, name: `Spectrum (Intro)`, size: `6.3 MB`, bpm: 118, key: `Am`, style: `synth`, file: `PΛPER CROWN-Spectrum (Intro).mp3` },
+          { id: `prism-2`, name: `PRISM`, size: `6.9 MB`, bpm: 134, key: `C#m`, style: `rock`, file: `PΛPER CROWN-PRISM.mp3` },
+          { id: `prism-3`, name: `青嵐のアーチ`, size: `5.5 MB`, bpm: 146, key: `D`, style: `anthem`, file: `PΛPER CROWN-青嵐のアーチ.mp3` },
+          { id: `prism-4`, name: `Kaleidoscope`, size: `4.0 MB`, bpm: 126, key: `Em`, style: `synth`, file: `PΛPER CROWN-Kaleidoscope.mp3` },
+          { id: `prism-5`, name: `Nightfall City (智樹 SOLO)`, size: `5.6 MB`, bpm: 138, key: `G`, style: `guitar`, file: `PΛPER CROWN-Nightfall City.mp3` },
+          { id: `prism-6`, name: `Rainy Day's Melody`, size: `4.2 MB`, bpm: 92, key: `F`, style: `acoustic`, file: `PΛPER CROWN-Rainy Day's Melody.mp3` },
+          { id: `prism-7`, name: `Deep Blue (玲司 SOLO)`, size: `6.6 MB`, bpm: 98, key: `Bm`, style: `bass`, file: `PΛPER CROWN-Deep Blue.mp3` },
+          { id: `prism-8`, name: `Star-Crossed Frequency`, size: `6.7 MB`, bpm: 128, key: `A`, style: `synth`, file: `PΛPER CROWN-Star-Crossed Frequency.mp3` },
+          { id: `prism-9`, name: `Stray Cat (瑛二 SOLO)`, size: `5.0 MB`, bpm: 108, key: `Cm`, style: `noir`, file: `PΛPER CROWN-Stray Cat.mp3` },
+          { id: `prism-10`, name: `Iron Vow`, size: `6.8 MB`, bpm: 142, key: `Dm`, style: `heavy`, file: `PΛPER CROWN-Iron Vow.mp3` },
+          { id: `prism-11`, name: `Velvet Secret`, size: `6.5 MB`, bpm: 112, key: `F#m`, style: `noir`, file: `PΛPER CROWN-Velvet Secret.mp3` },
+          { id: `prism-12`, name: `Golden Hour`, size: `6.1 MB`, bpm: 120, key: `E`, style: `anthem`, file: `PΛPER CROWN-Golden Hour.mp3` }
+        ]
       },
       {
-        type: 'mini',
-        typeLabel: '4TH MINI ALBUM',
-        date: '2026 年 1 月',
+        id: `iron-vow`,
+        type: `mini`,
+        badge: `4TH MINI ALBUM`,
+        accent: `is-gold`,
+        date: `2026 年 1 月`,
         title: `《Iron Vow》`,
-        tracks: [`Iron Vow`, `Castle Walls`, `Thronebreaker`, `King's Anthem`],
-        editions: [`初回限定盤`, `通常盤`]
-      },
-      {
-        type: 'mini',
-        typeLabel: '3RD MINI ALBUM',
-        date: '2025 年 6 月',
-        title: `《Kaleidoscope》`,
-        tracks: [`Kaleidoscope`, `Echo Chamber`, `Neon Sign`, `Thread`],
-        editions: [`初回限定盤`, `通常盤`]
-      },
-      {
-        type: 'mini',
-        typeLabel: '2ND MINI ALBUM',
-        date: '2023 年 11 月',
-        title: `《Midnight Stroll》`,
-        tracks: [`Midnight Stroll (Intro)`, `Rainy Day's Melody`, `Paper Heart`, `Starry Eyes`],
-        editions: [`初回限定盤`, `通常盤`]
-      },
-      {
-        type: 'full',
-        typeLabel: '1ST FULL ALBUM',
-        date: '2018 年 3 月',
-        title: `《Paper Crown, Real King》`,
+        specs: `【初回限定盤】【通常盤】`,
+        boxPath: `app.box.com/s/nceiuxcbpwbge94ou830fi4fplvdsi04`,
+        note: `以鋼鐵般的意志與對 Crownies 的誓言鞏固音樂王權的加冕宣言`,
         tracks: [
-          `King's Parade (Intro)`,
-          `Static`,
-          `Broken Compass`,
-          `Daylight Echo`,
-          `レモネードスカイ`,
-          `Lost in the Crown`,
-          `Shadow Play`,
-          `REBELLION`,
-          `We Will Be King`,
-          `The End of the Beginning`
-        ],
-        editions: [`完全生產限定盤`, `初回限定盤`, `通常盤`]
+          { id: `iron-1`, name: `Iron Vow`, size: `6.8 MB`, bpm: 142, key: `Dm`, style: `heavy`, file: `PΛPER CROWN-Iron Vow.mp3` },
+          { id: `iron-2`, name: `Castle Walls`, size: `5.7 MB`, bpm: 136, key: `Em`, style: `heavy`, file: `PΛPER CROWN-Castle Walls.mp3` },
+          { id: `iron-3`, name: `Thronebreaker`, size: `4.6 MB`, bpm: 150, key: `F#m`, style: `rock`, file: `PΛPER CROWN-Thronebreaker.mp3` },
+          { id: `iron-4`, name: `King's Anthem`, size: `5.7 MB`, bpm: 128, key: `G`, style: `anthem`, file: `PΛPER CROWN-King's Anthem.mp3` }
+        ]
       },
       {
-        type: 'mini',
-        typeLabel: '1ST MINI ALBUM',
-        date: '2016 年 8 月',
+        id: `kaleidoscope`,
+        type: `mini`,
+        badge: `3RD MINI ALBUM`,
+        accent: `is-cyan`,
+        date: `2025 年 6 月`,
+        title: `《Kaleidoscope》`,
+        specs: `【初回限定盤】【通常盤】`,
+        boxPath: `app.box.com/s/d6nh24lddfjxe20l0xovkbv8c9k2z82h`,
+        note: `Japan Gold Disc Award 優秀作品賞獲獎・首度融入電子聲響觀察社會關係`,
+        tracks: [
+          { id: `kal-1`, name: `Kaleidoscope`, size: `4.0 MB`, bpm: 126, key: `Em`, style: `synth`, file: `PΛPER CROWN-Kaleidoscope.mp3` },
+          { id: `kal-2`, name: `Echo Chamber`, size: `3.7 MB`, bpm: 130, key: `Am`, style: `synth`, file: `PΛPER CROWN-Echo Chamber.mp3` },
+          { id: `kal-3`, name: `Neon Sign`, size: `4.4 MB`, bpm: 122, key: `C#m`, style: `noir`, file: `PΛPER CROWN-Neon Sign.mp3` },
+          { id: `kal-4`, name: `Thread`, size: `3.3 MB`, bpm: 104, key: `D`, style: `acoustic`, file: `PΛPER CROWN-Thread.mp3` }
+        ]
+      },
+      {
+        id: `midnight-stroll`,
+        type: `mini`,
+        badge: `2ND MINI ALBUM`,
+        accent: `is-cyan`,
+        date: `2023 年 11 月`,
+        title: `《Midnight Stroll》`,
+        specs: `【初回限定盤】【通常盤】`,
+        boxPath: `app.box.com/s/88hp4kxpbpfrycsl74od7z6fx35q9p2w`,
+        note: `深沉內省的夜半漫步・蘊含木貝斯與不插電搖滾溫度`,
+        tracks: [
+          { id: `mid-1`, name: `Midnight Stroll (Intro)`, size: `5.4 MB`, bpm: 88, key: `Bm`, style: `bass`, file: `PΛPER CROWN-Midnight Stroll (Intro).mp3` },
+          { id: `mid-2`, name: `Rainy Day's Melody`, size: `4.2 MB`, bpm: 92, key: `F`, style: `acoustic`, file: `PΛPER CROWN-Rainy Day's Melody.mp3` },
+          { id: `mid-3`, name: `Paper Heart`, size: `4.5 MB`, bpm: 96, key: `C`, style: `acoustic`, file: `PΛPER CROWN-Paper Heart.mp3` },
+          { id: `mid-4`, name: `Starry Eyes`, size: `3.9 MB`, bpm: 102, key: `G`, style: `noir`, file: `PΛPER CROWN-Starry Eyes.mp3` }
+        ]
+      },
+      {
+        id: `paper-crown-real-king`,
+        type: `full`,
+        badge: `1ST FULL ALBUM`,
+        accent: `is-pink`,
+        date: `2018 年 3 月`,
+        title: `《Paper Crown, Real King》`,
+        specs: `【完全生產限定盤】【初回限定盤】【通常盤】`,
+        boxPath: `app.box.com/s/ls3enmq3v55pct1df4x98bypp2giaqd9`,
+        note: `標誌著樂團正式跨足主流市場的首張完整正規專輯`,
+        tracks: [
+          { id: `pcrk-1`, name: `King's Parade (Intro)`, size: `2.2 MB`, bpm: 116, key: `Dm`, style: `rock`, file: `PΛPER CROWN-King's Parade (Intro).mp3` },
+          { id: `pcrk-2`, name: `Static`, size: `2.8 MB`, bpm: 140, key: `Em`, style: `rock`, file: `PΛPER CROWN-Static.mp3` },
+          { id: `pcrk-3`, name: `Broken Compass`, size: `4.1 MB`, bpm: 132, key: `Am`, style: `guitar`, file: `PΛPER CROWN-Broken Compass.mp3` },
+          { id: `pcrk-4`, name: `Daylight Echo`, size: `3.5 MB`, bpm: 128, key: `G`, style: `anthem`, file: `PΛPER CROWN-Daylight Echo.mp3` },
+          { id: `pcrk-5`, name: `レモネードスカイ`, size: `3.0 MB`, bpm: 144, key: `E`, style: `guitar`, file: `PΛPER CROWN-レモネードスカイ.mp3` },
+          { id: `pcrk-6`, name: `Lost in the Crown`, size: `4.3 MB`, bpm: 124, key: `Cm`, style: `bass`, file: `PΛPER CROWN-Lost in the Crown.mp3` },
+          { id: `pcrk-7`, name: `Shadow Play`, size: `4.4 MB`, bpm: 130, key: `F#m`, style: `noir`, file: `PΛPER CROWN-Shadow Play.mp3` },
+          { id: `pcrk-8`, name: `REBELLION`, size: `4.1 MB`, bpm: 148, key: `Dm`, style: `heavy`, file: `PΛPER CROWN-REBELLION.mp3` },
+          { id: `pcrk-9`, name: `We Will Be King`, size: `4.6 MB`, bpm: 136, key: `A`, style: `anthem`, file: `PΛPER CROWN-We Will Be King.mp3` },
+          { id: `pcrk-10`, name: `The End of the Beginning`, size: `3.7 MB`, bpm: 112, key: `C`, style: `anthem`, file: `PΛPER CROWN-The End of the Beginning.mp3` }
+        ]
+      },
+      {
+        id: `white-noise`,
+        type: `mini`,
+        badge: `1ST MINI ALBUM`,
+        accent: `is-gold`,
+        date: `2016 年 8 月`,
         title: `《White Noise》`,
-        tracks: [`Static`, `Daylight Echo`, `Blue Graffiti`, `Silent Film`],
-        editions: [`通常盤`]
+        specs: `【通常盤】`,
+        boxPath: `app.box.com/s/mg1vwrbbkivyiowqesi4ouo8jubbquwo`,
+        note: `獨立音樂排行佳作・所有故事與叛逆旋律的原點`,
+        tracks: [
+          { id: `wn-1`, name: `Static`, size: `2.8 MB`, bpm: 140, key: `Em`, style: `rock`, file: `PΛPER CROWN-Static.mp3` },
+          { id: `wn-2`, name: `Daylight Echo`, size: `3.5 MB`, bpm: 128, key: `G`, style: `anthem`, file: `PΛPER CROWN-Daylight Echo.mp3` },
+          { id: `wn-3`, name: `Blue Graffiti`, size: `2.9 MB`, bpm: 135, key: `Am`, style: `guitar`, file: `PΛPER CROWN-Blue Graffiti.mp3` },
+          { id: `wn-4`, name: `Silent Film`, size: `3.4 MB`, bpm: 100, key: `Dm`, style: `bass`, file: `PΛPER CROWN-Silent Film.mp3` }
+        ]
       }
     ];
 
+    const SINGLES_DATA = [
+      {
+        id: `single-1`,
+        order: `1ST DIGITAL SINGLE`,
+        date: `2021.12.25`,
+        name: `Paper Snow & Silver Crown`,
+        desc: `首次登上大型音樂祭後的聖誕紀念單曲，融合冬夜銀光與流行搖滾旋律。`,
+        bpm: 116,
+        key: `G`,
+        style: `acoustic`,
+        file: `PΛPER CROWN-Paper Snow & Silver Crown.mp3`,
+        size: `數位發行`
+      },
+      {
+        id: `single-2`,
+        order: `2ND DIGITAL SINGLE`,
+        date: `2026.02.14`,
+        name: `Velvet Secret`,
+        desc: `暗治巧克力代言廣告主題曲（亦收錄於《PRISM》），展現瑛二大人感成熟嗓音。`,
+        bpm: 112,
+        key: `F#m`,
+        style: `noir`,
+        file: `PΛPER CROWN-Velvet Secret.mp3`,
+        size: `6.5 MB`
+      },
+      {
+        id: `single-3`,
+        order: `3RD DIGITAL SINGLE`,
+        date: `2026.07.07`,
+        name: `Star-Crossed Frequency`,
+        desc: `七夕發行・首日串流播放量突破百萬大關的疾走系電子搖滾單曲。`,
+        bpm: 128,
+        key: `A`,
+        style: `synth`,
+        file: `PΛPER CROWN-Star-Crossed Frequency.mp3`,
+        size: `6.7 MB`
+      },
+      {
+        id: `single-4`,
+        order: `4TH DIGITAL SINGLE`,
+        date: `2026.07.22`,
+        name: `青嵐のアーチ`,
+        desc: `當年度甲子園應援主題曲・充滿盛夏疾風與青春希望的熱血王道搖滾。`,
+        bpm: 146,
+        key: `D`,
+        style: `anthem`,
+        file: `PΛPER CROWN-青嵐のアーチ.mp3`,
+        size: `5.5 MB`
+      }
+    ];
+
+    const TOUR_DATA = {
+      '2026': {
+        title: `PΛPER CROWN Live Tour 2026-27 "PRISM"`,
+        subtitle: `集結十一年能量・橫跨日本 12 都市的目前進行中巡演（今日：2026.12.25）`,
+        stops: [
+          { date: `12.05 (六)`, venue: `Zepp Sapporo 北海道`, status: `已完成` },
+          { date: `12.12 (六)`, venue: `SENDAI GIGS 仙台`, status: `已完成` },
+          { date: `12.19 (六)`, venue: `Zepp Fukuoka 福岡`, status: `已完成` },
+          { date: `12.27 (日)`, venue: `Hiroshima CLUB QUATTRO 廣島`, status: `後天開演` },
+          { date: `01.09 (六)`, venue: `Zepp Nagoya 名古屋`, status: `2027 預定` },
+          { date: `01.11 (一)`, venue: `Zepp Osaka Bayside 大阪`, status: `2027 預定` },
+          { date: `01.16 (六)`, venue: `EIGHT HALL 金澤`, status: `2027 預定` },
+          { date: `01.23 (六)`, venue: `Output 沖繩`, status: `2027 預定` },
+          { date: `01.30 (六)`, venue: `Zepp Haneda 東京`, status: `2027 預定` },
+          { date: `02.05 (五)`, venue: `LOTS 新潟`, status: `2027 預定` },
+          { date: `02.13 (六)`, venue: `festhalle 高松`, status: `2027 預定` },
+          { date: `02.20 (六)`, venue: `K-Arena Yokohama 橫濱`, status: `FINAL 壓軸`, isFinal: true }
+        ]
+      },
+      '2025': {
+        title: `PΛPER CROWN Live Tour 2025 "Kaleidoscope"`,
+        subtitle: `2025 年 10 月 – 11 月｜首次將電子元素完整融入現場編制的五都市巡迴`,
+        stops: [
+          { date: `10.18 (六)`, venue: `Zepp Haneda 東京`, status: `已完售閉幕` },
+          { date: `10.25 (六)`, venue: `Zepp Fukuoka 福岡`, status: `已完售閉幕` },
+          { date: `11.01 (六)`, venue: `名古屋 Diamond Hall 愛知`, status: `已完售閉幕` },
+          { date: `11.08 (六)`, venue: `Namba Hatch 大阪`, status: `已完售閉幕` },
+          { date: `11.15 (六)`, venue: `Zepp Sapporo 北海道`, status: `最終場`, isFinal: true }
+        ]
+      },
+      '2023': {
+        title: `PΛPER CROWN Acoustic Live "Midnight Stroll"`,
+        subtitle: `2023 年｜以抒情、內省與親密距離感為主軸的特別小型巡演（玲司首次公開彈奏木貝斯）`,
+        stops: [
+          { date: `2023`, venue: `東京 Billboard Live TOKYO`, status: `不插電特別場` },
+          { date: `2023`, venue: `大阪 Billboard Live OSAKA`, status: `不插電特別場`, isFinal: true }
+        ]
+      },
+      'archive': {
+        title: `2016–2021 歷年經典現場與大型音樂祭`,
+        subtitle: `從東京地下 Live House 到萬人主舞台的崛起軌跡`,
+        stops: [
+          { date: `2016`, venue: `Live Tour 2016 "White Noise"｜Shibuya WWW・Shibuya O-WEST・下北澤 Shelter・新宿 LOFT`, status: `東京初巡演` },
+          { date: `2018`, venue: `Live Tour "Paper Crown, Real King"｜東京 Zepp DiverCity・大阪 Namba Hatch・名古屋 Diamond Hall`, status: `涉谷完售紀錄` },
+          { date: `2021`, venue: `ROCK IN JAPAN FESTIVAL 2021｜國營日立海濱公園`, status: `主舞台初登場`, isFinal: true }
+        ]
+      }
+    };
+
+    // Flatten playlist for built-in player
+    const PLAYLIST = [];
+    ALBUMS_DATA.forEach(function (album) {
+      album.tracks.forEach(function (track) {
+        PLAYLIST.push({
+          id: track.id,
+          name: track.name,
+          albumTitle: album.title,
+          date: album.date,
+          bpm: track.bpm,
+          key: track.key,
+          style: track.style,
+          file: track.file,
+          size: track.size,
+          boxPath: album.boxPath,
+          note: album.note
+        });
+      });
+    });
+    SINGLES_DATA.forEach(function (s) {
+      PLAYLIST.push({
+        id: s.id,
+        name: s.name,
+        albumTitle: `數位單曲（${s.order}）`,
+        date: s.date,
+        bpm: s.bpm,
+        key: s.key,
+        style: s.style,
+        file: s.file,
+        size: s.size,
+        boxPath: `www.papercrown.jp // Digital Archive`,
+        note: s.desc
+      });
+    });
+
+    // =========================================================================
+    // 2. Built-in Audio Engine (Tone.js + Pure Web Audio Fallback)
+    // =========================================================================
+    let currentTrackIdx = 17; // Default to REBELLION (index found dynamically below)
+    let isPlaying = false;
+    let playElapsed = 0;
+    const PREVIEW_DURATION = 32;
+    let progressTimer = null;
+    let stepTimer = null;
+    let audioCtx = null;
+    let masterGain = null;
+    let analyserNode = null;
+    let currentVolume = 0.75;
+    let vizAnimId = null;
+    let currentFilter = 'all';
+
+    // Locate REBELLION as initial highlight track
+    (function initDefaultTrackIndex() {
+      const idx = PLAYLIST.findIndex(function (t) { return t.name === `REBELLION`; });
+      if (idx !== -1) currentTrackIdx = idx;
+    })();
+
+    const SCALE_ROOTS = {
+      'Am': 220.00, 'Bm': 246.94, 'Cm': 261.63, 'C#m': 277.18,
+      'Dm': 146.83, 'Em': 164.81, 'F#m': 185.00, 'C': 261.63,
+      'D': 146.83, 'E': 164.81, 'F': 174.61, 'G': 196.00, 'A': 220.00
+    };
+
+    const STYLE_PATTERNS = {
+      rock:     { bass: [0, 0, 3, 5, 7, 5, 3, 2], lead: [12, 15, 19, 15, 14, 17, 15, 12], wave: 'sawtooth', label: 'POP-ROCK DRIVE' },
+      heavy:    { bass: [0, 0, 0, 3, 5, 5, 6, 5], lead: [12, 12, 15, 19, 17, 15, 14, 12], wave: 'sawtooth', label: 'IRON CROWN HEAVY' },
+      anthem:   { bass: [0, 4, 7, 7, 5, 4, 2, 0], lead: [12, 16, 19, 24, 19, 16, 14, 12], wave: 'triangle', label: 'ANTHEM CHORUS' },
+      synth:    { bass: [0, 7, 12, 7, 5, 12, 7, 3], lead: [15, 19, 22, 24, 22, 19, 15, 14], wave: 'square', label: 'PRISM SYNTH WAVE' },
+      guitar:   { bass: [0, 0, 4, 7, 9, 7, 4, 2], lead: [12, 14, 16, 19, 21, 19, 16, 14], wave: 'sawtooth', label: 'TOMOKI GUITAR RIFF' },
+      bass:     { bass: [0, 3, 5, 7, 10, 7, 5, 3], lead: [7, 10, 12, 15, 12, 10, 7, 5], wave: 'triangle', label: 'REIJI DEEP BASS' },
+      acoustic: { bass: [0, 4, 7, 11, 9, 7, 4, 2], lead: [12, 16, 19, 23, 21, 19, 16, 14], wave: 'sine', label: 'ACOUSTIC STROLL' },
+      noir:     { bass: [0, 3, 7, 10, 8, 7, 3, 2], lead: [12, 15, 19, 22, 20, 19, 15, 14], wave: 'triangle', label: 'EIJI VELVET NOIR' }
+    };
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return false;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = currentVolume * 0.45;
+        analyserNode = audioCtx.createAnalyser();
+        analyserNode.fftSize = 64;
+        masterGain.connect(analyserNode);
+        analyserNode.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (typeof Tone !== 'undefined' && Tone.context && Tone.context.state === 'suspended') {
+        try { Tone.start(); } catch (e) { /* fallback already active */ }
+      }
+      return true;
+    }
+
+    function playSynthStep(stepIndex, track) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const rootFreq = SCALE_ROOTS[track.key] || 196.00;
+      const pat = STYLE_PATTERNS[track.style] || STYLE_PATTERNS.rock;
+      const idx = stepIndex % 8;
+
+      // Bass Voice (Shinohara Reiji foundation)
+      const bassSemis = pat.bass[idx];
+      const bassFreq = (rootFreq * 0.5) * Math.pow(2, bassSemis / 12);
+      const bassOsc = audioCtx.createOscillator();
+      const bassGain = audioCtx.createGain();
+      bassOsc.type = track.style === 'heavy' ? 'sawtooth' : 'triangle';
+      bassOsc.frequency.setValueAtTime(bassFreq, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.32, now + 0.015);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      bassOsc.connect(bassGain);
+      bassGain.connect(masterGain);
+      bassOsc.start(now);
+      bassOsc.stop(now + 0.3);
+
+      // Lead Guitar / Synth Voice (Sakuma Tomoki & Takahashi Daiki)
+      const leadSemis = pat.lead[idx];
+      const leadFreq = rootFreq * Math.pow(2, leadSemis / 12);
+      const leadOsc = audioCtx.createOscillator();
+      const leadFilter = audioCtx.createBiquadFilter();
+      const leadGain = audioCtx.createGain();
+      leadOsc.type = pat.wave;
+      leadOsc.frequency.setValueAtTime(leadFreq, now);
+      leadFilter.type = 'lowpass';
+      leadFilter.frequency.setValueAtTime(track.style === 'acoustic' ? 1200 : 2400, now);
+      leadGain.gain.setValueAtTime(0.001, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+      leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      leadOsc.connect(leadFilter);
+      leadFilter.connect(leadGain);
+      leadGain.connect(masterGain);
+      leadOsc.start(now);
+      leadOsc.stop(now + 0.26);
+
+      // Drum Pulse (Nomura Shota) on beats 0, 2, 4, 6
+      if (idx % 2 === 0 && track.style !== 'acoustic') {
+        const kickOsc = audioCtx.createOscillator();
+        const kickGain = audioCtx.createGain();
+        kickOsc.type = 'sine';
+        kickOsc.frequency.setValueAtTime(idx % 4 === 0 ? 130 : 180, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+        kickGain.gain.setValueAtTime(0.35, now);
+        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        kickOsc.connect(kickGain);
+        kickGain.connect(masterGain);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.12);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    function updatePlayerUI() {
+      const track = PLAYLIST[currentTrackIdx];
+      if (!track) return;
+
+      const pat = STYLE_PATTERNS[track.style] || STYLE_PATTERNS.rock;
+      const titleEl = document.getElementById('player-track-title');
+      const descEl = document.getElementById('player-track-desc');
+      const albumBadge = document.getElementById('player-album-badge');
+      const bpmBadge = document.getElementById('player-bpm-badge');
+      const statusBadge = document.getElementById('player-status-badge');
+      const fileEl = document.getElementById('player-box-file');
+      const engineEl = document.getElementById('player-engine-mode');
+      const toggleLabel = document.getElementById('player-toggle-label');
+      const seekEl = document.getElementById('player-seek');
+      const currTimeEl = document.getElementById('player-time-current');
+      const totalTimeEl = document.getElementById('player-time-total');
+
+      if (titleEl) titleEl.textContent = track.name;
+      if (descEl) descEl.textContent = `${track.date}｜${track.note}`;
+      if (albumBadge) albumBadge.textContent = track.albumTitle;
+      if (bpmBadge) bpmBadge.textContent = `${track.bpm} BPM · ${track.key}`;
+      if (statusBadge) statusBadge.textContent = isPlaying ? `PLAYING` : `STANDBY`;
+      if (fileEl) fileEl.textContent = `FILE: ${track.file} (${track.size})`;
+      if (engineEl) engineEl.textContent = `SYNTH: ${pat.label}`;
+      if (toggleLabel) toggleLabel.textContent = isPlaying ? `暫停試聽` : `播放試聽`;
+      if (seekEl) seekEl.value = String(playElapsed);
+      if (currTimeEl) currTimeEl.textContent = formatTime(playElapsed);
+      if (totalTimeEl) totalTimeEl.textContent = formatTime(PREVIEW_DURATION);
+
+      // Highlight active track item in DOM
+      document.querySelectorAll('.track-item').forEach(function (item) {
+        item.classList.toggle('is-playing', item.dataset.trackId === track.id && isPlaying);
+      });
+    }
+
+    function stopAudioTimers() {
+      if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+      }
+      if (stepTimer) {
+        clearInterval(stepTimer);
+        stepTimer = null;
+      }
+    }
+
+    function startPlayback() {
+      const track = PLAYLIST[currentTrackIdx];
+      if (!track) return;
+      ensureAudioContext();
+      stopAudioTimers();
+      isPlaying = true;
+      let stepCount = 0;
+      const stepMs = Math.max(150, Math.round((60000 / track.bpm) / 2));
+
+      playSynthStep(stepCount++, track);
+      stepTimer = setInterval(function () {
+        if (!isPlaying) return;
+        playSynthStep(stepCount++, PLAYLIST[currentTrackIdx]);
+      }, stepMs);
+
+      progressTimer = setInterval(function () {
+        if (!isPlaying) return;
+        playElapsed += 1;
+        if (playElapsed >= PREVIEW_DURATION) {
+          playElapsed = 0;
+          nextTrack();
+          return;
+        }
+        updatePlayerUI();
+      }, 1000);
+
+      updatePlayerUI();
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      stopAudioTimers();
+      updatePlayerUI();
+    }
+
+    function togglePlayCurrent() {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function playTrackById(trackId) {
+      const idx = PLAYLIST.findIndex(function (t) { return t.id === trackId; });
+      if (idx === -1) return;
+      if (idx === currentTrackIdx && isPlaying) {
+        pausePlayback();
+        return;
+      }
+      currentTrackIdx = idx;
+      playElapsed = 0;
+      startPlayback();
+    }
+
+    function prevTrack() {
+      currentTrackIdx = (currentTrackIdx - 1 + PLAYLIST.length) % PLAYLIST.length;
+      playElapsed = 0;
+      if (isPlaying) {
+        startPlayback();
+      } else {
+        updatePlayerUI();
+      }
+    }
+
+    function nextTrack() {
+      currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST.length;
+      playElapsed = 0;
+      if (isPlaying) {
+        startPlayback();
+      } else {
+        updatePlayerUI();
+      }
+    }
+
+    function setPlayerVolume(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return;
+      currentVolume = Math.max(0, Math.min(1, num / 100));
+      if (masterGain && audioCtx) {
+        masterGain.gain.setValueAtTime(currentVolume * 0.45, audioCtx.currentTime);
+      }
+    }
+
+    function seekPreview(val) {
+      const sec = Number(val);
+      if (Number.isNaN(sec)) return;
+      playElapsed = Math.max(0, Math.min(PREVIEW_DURATION, sec));
+      const currTimeEl = document.getElementById('player-time-current');
+      if (currTimeEl) currTimeEl.textContent = formatTime(playElapsed);
+    }
+
+    function drawVisualizer() {
+      const canvas = document.getElementById('audio-visualizer');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      if (canvas.width !== canvas.offsetWidth || canvas.height !== canvas.offsetHeight) {
+        canvas.width = canvas.offsetWidth || 320;
+        canvas.height = canvas.offsetHeight || 92;
+      }
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const styles = getComputedStyle(document.documentElement);
+      const pink = styles.getPropertyValue('--primary').trim() || '#ff2d78';
+      const cyan = styles.getPropertyValue('--secondary').trim() || '#00ffcc';
+      const outline = styles.getPropertyValue('--outline-variant').trim() || '#302840';
+
+      // Baseline grid
+      ctx.strokeStyle = outline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+
+      const bars = 28;
+      const barGap = 4;
+      const barWidth = Math.max(4, (w - barGap * (bars - 1)) / bars);
+      let freqData = null;
+      if (analyserNode && isPlaying) {
+        freqData = new Uint8Array(analyserNode.frequencyBinCount);
+        analyserNode.getByteFrequencyData(freqData);
+      }
+
+      const t = Date.now() * 0.004;
+      for (let i = 0; i < bars; i++) {
+        let ratio = 0.08;
+        if (isPlaying) {
+          if (freqData && freqData.length > 0) {
+            const val = freqData[i % freqData.length] / 255;
+            ratio = Math.max(0.12, val);
+          } else {
+            ratio = 0.25 + 0.55 * Math.abs(Math.sin(t + i * 0.42));
+          }
+        } else {
+          ratio = 0.08 + 0.06 * Math.abs(Math.sin(i * 0.5));
+        }
+        const barH = Math.max(4, ratio * (h - 14));
+        const x = i * (barWidth + barGap);
+        const y = h - barH - 4;
+        ctx.fillStyle = i % 3 === 0 ? cyan : pink;
+        ctx.fillRect(x, y, barWidth, barH);
+      }
+
+      vizAnimId = requestAnimationFrame(drawVisualizer);
+    }
+
+    // =========================================================================
+    // 3. Render Sections & Interactive Controls
+    // =========================================================================
+    function selectTimeline(yearKey, btnEl) {
+      const data = TIMELINE_DATA[yearKey];
+      const panel = document.getElementById('timeline-detail-panel');
+      if (!data || !panel) return;
+
+      document.querySelectorAll('.timeline-btn').forEach(function (btn) {
+        btn.classList.remove('is-active');
+      });
+      if (btnEl) btnEl.classList.add('is-active');
+
+      const itemsHtml = data.highlights.map(function (item) {
+        return `<li>${item}</li>`;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="tag-badge is-gold">${data.year}</span>
+          <span class="tag-badge is-cyan">${data.badge}</span>
+        </div>
+        <h3 style="font-size: var(--subhead-size);">${data.title}</h3>
+        <p class="muted">${data.summary}</p>
+        <ul style="margin: 0; padding-left: 1.25rem; color: var(--on-surface); display: flex; flex-direction: column; gap: var(--space-xs);">
+          ${itemsHtml}
+        </ul>
+      `;
+    }
+
+    function toggleMemberDrawer(memberId, btnEl) {
+      const drawer = document.getElementById(`drawer-${memberId}`);
+      if (!drawer || !btnEl) return;
+      const isHidden = drawer.hasAttribute('hidden');
+      if (isHidden) {
+        drawer.removeAttribute('hidden');
+        btnEl.setAttribute('aria-expanded', 'true');
+      } else {
+        drawer.setAttribute('hidden', '');
+        btnEl.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function renderDiscography() {
+      const albumsContainer = document.getElementById('albums-container');
+      const singlesContainer = document.getElementById('singles-container');
+      const singlesSection = document.getElementById('singles-section');
+      if (!albumsContainer || !singlesContainer || !singlesSection) return;
+
+      const filteredAlbums = ALBUMS_DATA.filter(function (a) {
+        if (currentFilter === 'all') return true;
+        return a.type === currentFilter;
+      });
+
+      if (currentFilter === 'single') {
+        albumsContainer.innerHTML = '';
+        albumsContainer.style.display = 'none';
+      } else {
+        albumsContainer.style.display = 'grid';
+        albumsContainer.innerHTML = filteredAlbums.map(function (album) {
+          const tracksHtml = album.tracks.map(function (track, idx) {
+            return `
+              <li class="track-item" data-track-id="${track.id}">
+                <button type="button" class="track-play-btn" onclick="playTrackById('${track.id}')" aria-label="試聽 ${track.name}">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                </button>
+                <div class="track-name-group">
+                  <span class="track-title">${idx + 1}. ${track.name}</span>
+                  <span class="track-meta">${track.size} · ${track.bpm} BPM · ${track.key}</span>
+                </div>
+              </li>
+            `;
+          }).join('');
+
+          return `
+            <article class="album-card ${album.accent}">
+              <div class="album-top">
+                <div>
+                  <span class="tag-badge is-cyan" style="margin-bottom: var(--space-xs);">${album.badge} // ${album.date}</span>
+                  <h3 class="album-title">${album.title}</h3>
+                </div>
+              </div>
+              <p class="muted" style="font-size: 0.9rem;">${album.note}</p>
+              <div style="font-family: var(--font-label); font-size: 0.75rem; color: var(--tertiary);">
+                發行規格：${album.specs}
+              </div>
+              <ul class="track-list">${tracksHtml}</ul>
+              <div class="box-ref-bar">
+                <span style="font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">BOX 音樂試聽檔案庫連結路徑：</span>
+                <div class="box-ref-row">
+                  <span class="box-code">${album.boxPath}</span>
+                  <button type="button" class="copy-mini-btn" onclick="copyTextValue('${album.boxPath}', this)">複製連結</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (currentFilter === 'all' || currentFilter === 'single') {
+        singlesSection.style.display = 'flex';
+        singlesContainer.innerHTML = SINGLES_DATA.map(function (s) {
+          return `
+            <article class="neon-panel track-item" data-track-id="${s.id}" style="flex-direction: column; align-items: stretch; padding: var(--space-md); gap: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="tag-badge is-pink">${s.order}</span>
+                <span class="track-meta">${s.date}</span>
+              </div>
+              <h4 style="font-size: 1.05rem;">《${s.name}》</h4>
+              <p class="muted" style="font-size: 0.875rem;">${s.desc}</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-xs);">
+                <span class="track-meta">${s.bpm} BPM · ${s.key}</span>
+                <button type="button" class="btn-neon is-cyan" style="min-height: 44px; padding: 0.35rem 0.85rem;" onclick="playTrackById('${s.id}')">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  <span>試聽單曲</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        singlesSection.style.display = 'none';
+      }
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      updatePlayerUI();
+    }
+
+    function setActiveNav(linkEl) {
+      document.querySelectorAll('.nav-link').forEach(function (el) {
+        el.classList.remove('is-active');
+      });
+      if (linkEl) linkEl.classList.add('is-active');
+    }
+
     function filterDiscography(filterType, btnEl) {
-      const grid = document.getElementById('discography-grid');
-      if (!grid) return;
+      currentFilter = filterType;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.btn-neon').forEach(function (b) {
+          b.classList.remove('is-active');
+        });
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      renderDiscography();
+    }
+
+    function copyTextValue(text, btnEl) {
+      if (!btnEl) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btnEl.textContent = '已複製';
+          setTimeout(function () { btnEl.textContent = '複製連結'; }, 1600);
+        }).catch(function () {
+          btnEl.textContent = '請手動選取';
+        });
+      } else {
+        btnEl.textContent = '已顯示路徑';
+      }
+    }
+
+    function selectTourEra(eraKey, btnEl) {
+      const data = TOUR_DATA[eraKey];
+      const box = document.getElementById('tour-detail-box');
+      if (!data || !box) return;
 
       if (btnEl && btnEl.parentElement) {
         btnEl.parentElement.querySelectorAll('.btn-neon').forEach(function (b) {
           b.classList.remove('is-active');
         });
-        btnEl.classList.add('is-active');
       }
+      if (btnEl) btnEl.classList.add('is-active');
 
-      const items = DISCOGRAPHY.filter(function (item) {
-        return filterType === 'all' || item.type === filterType;
-      });
-
-      grid.innerHTML = items.map(function (album) {
-        const cardClass = album.type === 'full' ? 'album-card is-full' : 'album-card is-mini';
-        const badgeClass = album.type === 'full' ? 'tag-badge is-pink' : 'tag-badge is-cyan';
-        const tracksHtml = album.tracks.map(function (t) {
-          return `<li>${t}</li>`;
-        }).join('');
-        const editionsHtml = album.editions.map(function (e) {
-          return `<span class="tag-badge">【${e}】</span>`;
-        }).join('');
-
+      const stopsHtml = data.stops.map(function (stop) {
         return `
-          <article class="${cardClass}">
-            <div class="album-header">
-              <div>
-                <span class="${badgeClass}">${album.typeLabel}</span>
-                <h3 class="album-title" style="margin-top:0.35rem;">${album.title}</h3>
-              </div>
-              <span class="album-date">${album.date}</span>
+          <div class="tour-stop ${stop.isFinal ? 'is-final' : ''}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="timeline-year">${stop.date}</span>
+              <span class="tag-badge ${stop.isFinal ? 'is-pink' : 'is-cyan'}">${stop.status}</span>
             </div>
-            <ol class="tracklist-ol">${tracksHtml}</ol>
-            <div class="editions-row">${editionsHtml}</div>
-          </article>
+            <strong style="font-size: 0.95rem; color: var(--on-surface);">${stop.venue}</strong>
+          </div>
         `;
       }).join('');
+
+      box.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md);">
+          <h3 style="font-size: var(--subhead-size); color: var(--on-surface);">${data.title}</h3>
+          <p class="muted" style="font-size: 0.9375rem;">${data.subtitle}</p>
+        </div>
+        <div class="tour-schedule-grid">${stopsHtml}</div>
+      `;
     }
 
     // =========================================================================
-    // 4. INTERACTIVE AUDIO PREVIEW PLAYER & WEB AUDIO SYNTHESIZER
-    // =========================================================================
-    const PREVIEW_TRACKS = [
-      {
-        title: `PRISM`,
-        album: `2ND FULL ALBUM《PRISM》// 2026.09`,
-        credits: `詞曲：篠原玲司 ｜ 編曲：佐久間智樹・東雲瑛二`,
-        bpm: 132,
-        waveform: 'sawtooth',
-        chords: [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]],
-        bass: [130.81, 110.00, 87.31, 98.00],
-        lead: [523.25, 659.25, 587.33, 493.88, 523.25, 783.99, 659.25, 587.33],
-        story: `集大成正規二輯同名主打，將十一年來的迷惘與光影折射成七彩音牆，為 2026–27 橫濱 K-Arena 巡演揭開序幕。`
-      },
-      {
-        title: `青嵐のアーチ`,
-        album: `4TH DIGITAL SINGLE // 2026.07.22`,
-        credits: `當年度甲子園主題曲 ｜ 爽朗疾走 Pop-Rock`,
-        bpm: 148,
-        waveform: 'triangle',
-        chords: [[293.66, 369.99, 440.00], [246.94, 293.66, 369.99], [196.00, 246.94, 293.66], [220.00, 277.18, 329.63]],
-        bass: [146.83, 123.47, 98.00, 110.00],
-        lead: [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 659.25, 880.00],
-        story: `智樹清亮破空的吉他 Riff 與瑛二穿透夏日熱浪的歌聲交織，描寫盛夏球場上揮汗奔跑的青春弧線。`
-      },
-      {
-        title: `Star-Crossed Frequency`,
-        album: `3RD DIGITAL SINGLE // 2026.07.07`,
-        credits: `首日串流突破 1,000,000 次 ｜ 電氣流暢搖滾`,
-        bpm: 126,
-        waveform: 'sawtooth',
-        chords: [[246.94, 311.13, 369.99], [207.65, 246.94, 311.13], [164.81, 207.65, 246.94], [185.00, 233.08, 277.18]],
-        bass: [123.47, 103.83, 82.41, 92.50],
-        lead: [493.88, 622.25, 739.99, 622.25, 554.37, 493.88, 440.00, 493.88],
-        story: `七夕夜發行即創下首日破百萬播放紀錄，以無線電頻率隱喻遙遠卻彼此共振的聽眾與舞台。`
-      },
-      {
-        title: `Iron Vow`,
-        album: `4TH MINI ALBUM《Iron Vow》// 2026.01`,
-        credits: `樂團音樂王國加冕宣言 ｜ 重拍搖滾`,
-        bpm: 138,
-        waveform: 'square',
-        chords: [[196.00, 233.08, 293.66], [174.61, 207.65, 261.63], [155.56, 196.00, 233.08], [146.83, 185.00, 220.00]],
-        bass: [98.00, 87.31, 77.78, 73.42],
-        lead: [392.00, 466.16, 587.33, 523.25, 466.16, 392.00, 349.23, 392.00],
-        story: `象徵 PΛPER CROWN 以鋼鐵般意志鞏固王權的誓言之作，深沉有力的貝斯與鼓點構築堅不可摧的城堡牆垣。`
-      },
-      {
-        title: `Kaleidoscope`,
-        album: `3RD MINI ALBUM《Kaleidoscope》// 2025.06`,
-        credits: `Japan Gold Disc Award 優秀作品賞`,
-        bpm: 122,
-        waveform: 'sawtooth',
-        chords: [[261.63, 311.13, 392.00], [233.08, 293.66, 349.23], [207.65, 261.63, 311.13], [196.00, 246.94, 293.66]],
-        bass: [130.81, 116.54, 103.83, 98.00],
-        lead: [523.25, 622.25, 783.99, 698.46, 622.25, 587.33, 523.25, 493.88],
-        story: `樂團首度把視角從自我轉向社會與人際萬花筒，在吉他與合成器交錯間奪下 2025 年黃金唱片優秀作品賞。`
-      },
-      {
-        title: `Midnight Stroll (Acoustic Ver.)`,
-        album: `2ND MINI ALBUM《Midnight Stroll》// 2023.11`,
-        credits: `Billboard Live 抒情夜巡代表曲 ｜ 溫潤木質音色`,
-        bpm: 92,
-        waveform: 'sine',
-        chords: [[220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [261.63, 329.63, 392.00], [196.00, 246.94, 293.66]],
-        bass: [110.00, 87.31, 130.81, 98.00],
-        lead: [440.00, 523.25, 493.88, 392.00, 440.00, 329.63, 392.00, 329.63],
-        story: `玲司首次公開彈奏木貝斯的午夜慢板，如同深夜散步在東京空曠街道，安靜而貼近心臟的脈動。`
-      },
-      {
-        title: `REBELLION`,
-        album: `1ST FULL ALBUM《Paper Crown, Real King》// 2018.03`,
-        credits: `Space Shower 最佳搖滾 MV 獲獎曲`,
-        bpm: 152,
-        waveform: 'square',
-        chords: [[220.00, 277.18, 329.63], [196.00, 246.94, 293.66], [174.61, 220.00, 261.63], [164.81, 207.65, 246.94]],
-        bass: [110.00, 98.00, 87.31, 82.41],
-        lead: [440.00, 554.37, 659.25, 587.33, 659.25, 783.99, 659.25, 554.37],
-        story: `正式跨足主流市場的吶喊代表作！在涉谷最終場秒殺夜引爆全場大合唱的反叛金曲。`
-      },
-      {
-        title: `Static`,
-        album: `1ST MINI ALBUM《White Noise》// 2016.08`,
-        credits: `獨立樂壇成名起點 ｜ 車庫原點搖滾`,
-        bpm: 142,
-        waveform: 'sawtooth',
-        chords: [[196.00, 246.94, 293.66], [164.81, 196.00, 246.94], [174.61, 220.00, 261.63], [146.83, 174.61, 220.00]],
-        bass: [98.00, 82.41, 87.31, 73.42],
-        lead: [392.00, 493.88, 587.33, 493.88, 440.00, 392.00, 329.63, 392.00],
-        story: `2016 年從下北澤與新宿 Live House 響起的最初雜訊，記錄了三個年輕人戴上紙皇冠的第一步。`
-      }
-    ];
-
-    let currentTrackIdx = 0;
-    let isPlaying = false;
-    let elapsedSec = 0;
-    let playerVolume = 0.7;
-    let audioCtx = null;
-    let masterGain = null;
-    let analyser = null;
-    let stepTimer = null;
-    let progressTimer = null;
-    let vizAnimId = null;
-    let stepIndex = 0;
-
-    function getCssToken(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    }
-
-    function ensureAudioEngine() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return false;
-        audioCtx = new AudioContextClass();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = playerVolume * 0.35;
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 128;
-        masterGain.connect(analyser);
-        analyser.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return true;
-    }
-
-    function triggerSynthStep() {
-      if (!isPlaying || !audioCtx || !masterGain) return;
-      const track = PREVIEW_TRACKS[currentTrackIdx];
-      const now = audioCtx.currentTime;
-      const barStep = stepIndex % 8;
-      const chordIdx = Math.floor(stepIndex / 8) % track.chords.length;
-
-      // Bass note (Reiji foundation)
-      const bassOsc = audioCtx.createOscillator();
-      const bassGain = audioCtx.createGain();
-      bassOsc.type = 'triangle';
-      bassOsc.frequency.setValueAtTime(track.bass[chordIdx], now);
-      bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.32, now + 0.02);
-      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-      bassOsc.connect(bassGain);
-      bassGain.connect(masterGain);
-      bassOsc.start(now);
-      bassOsc.stop(now + 0.26);
-
-      // Lead guitar / vocal melody motif
-      const leadOsc = audioCtx.createOscillator();
-      const leadGain = audioCtx.createGain();
-      leadOsc.type = track.waveform;
-      leadOsc.frequency.setValueAtTime(track.lead[barStep], now);
-      leadGain.gain.setValueAtTime(0.001, now);
-      leadGain.gain.exponentialRampToValueAtTime(0.16, now + 0.015);
-      leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
-      leadOsc.connect(leadGain);
-      leadGain.connect(masterGain);
-      leadOsc.start(now);
-      leadOsc.stop(now + 0.22);
-
-      // Chord pad on downbeats (0 and 4)
-      if (barStep === 0 || barStep === 4) {
-        track.chords[chordIdx].forEach(function (freq) {
-          const padOsc = audioCtx.createOscillator();
-          const padGain = audioCtx.createGain();
-          padOsc.type = 'sine';
-          padOsc.frequency.setValueAtTime(freq, now);
-          padGain.gain.setValueAtTime(0.001, now);
-          padGain.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
-          padGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-          padOsc.connect(padGain);
-          padGain.connect(masterGain);
-          padOsc.start(now);
-          padOsc.stop(now + 0.68);
-        });
-      }
-
-      // Percussive kick/hat pulse (Nomura Shota live groove)
-      if (barStep % 2 === 0) {
-        const kickOsc = audioCtx.createOscillator();
-        const kickGain = audioCtx.createGain();
-        kickOsc.type = 'sine';
-        kickOsc.frequency.setValueAtTime(140, now);
-        kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.1);
-        kickGain.gain.setValueAtTime(0.35, now);
-        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-        kickOsc.connect(kickGain);
-        kickGain.connect(masterGain);
-        kickOsc.start(now);
-        kickOsc.stop(now + 0.13);
-      }
-
-      stepIndex += 1;
-    }
-
-    function renderPlaylist() {
-      const container = document.getElementById('playlist-container');
-      if (!container) return;
-      container.innerHTML = PREVIEW_TRACKS.map(function (t, idx) {
-        const activeClass = idx === currentTrackIdx ? 'track-row-btn is-playing' : 'track-row-btn';
-        const num = String(idx + 1).padStart(2, '0');
-        return `
-          <button type="button" class="${activeClass}" onclick="selectTrack(${idx})">
-            <div>
-              <span class="track-row-title">${num}. ${t.title}</span>
-              <span class="track-row-sub">${t.album}</span>
-            </div>
-            <span class="track-row-dur">${t.bpm} BPM</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function updatePlayerUI() {
-      const track = PREVIEW_TRACKS[currentTrackIdx];
-      const badgeEl = document.getElementById('player-album-badge');
-      const titleEl = document.getElementById('player-track-title');
-      const metaEl = document.getElementById('player-track-meta');
-      const storyEl = document.getElementById('player-story-note');
-      const statusEl = document.getElementById('player-status-tag');
-      const playLabelEl = document.getElementById('btn-play-label');
-      const playBtnEl = document.getElementById('btn-play-toggle');
-      const seekEl = document.getElementById('track-seek');
-      const timeEl = document.getElementById('player-time-readout');
-
-      if (badgeEl) badgeEl.textContent = track.album;
-      if (titleEl) titleEl.textContent = track.title;
-      if (metaEl) metaEl.textContent = `${track.credits} ｜ BPM ${track.bpm}`;
-      if (storyEl) storyEl.textContent = track.story;
-      if (statusEl) {
-        statusEl.textContent = isPlaying ? 'LIVE SYNTH PLAYING' : 'STANDBY';
-        statusEl.className = isPlaying ? 'tag-badge is-pink' : 'tag-badge is-yellow';
-      }
-      if (playLabelEl) playLabelEl.textContent = isPlaying ? '暫停試聽' : '播放試聽';
-      const iconPlay = document.getElementById('icon-play-wrap');
-      const iconPause = document.getElementById('icon-pause-wrap');
-      if (iconPlay && iconPause) {
-        iconPlay.style.display = isPlaying ? 'none' : 'inline-flex';
-        iconPause.style.display = isPlaying ? 'inline-flex' : 'none';
-      }
-      if (playBtnEl) {
-        playBtnEl.classList.toggle('is-active', isPlaying);
-      }
-      if (seekEl) seekEl.value = String(elapsedSec);
-      if (timeEl) {
-        const secStr = String(Math.floor(elapsedSec)).padStart(2, '0');
-        timeEl.textContent = `00:${secStr} / 00:30`;
-      }
-      renderPlaylist();
-    }
-
-    function stopPlayback() {
-      isPlaying = false;
-      if (stepTimer) {
-        clearInterval(stepTimer);
-        stepTimer = null;
-      }
-      if (progressTimer) {
-        clearInterval(progressTimer);
-        progressTimer = null;
-      }
-      updatePlayerUI();
-    }
-
-    function startPlayback() {
-      const ok = ensureAudioEngine();
-      if (!ok) return;
-      isPlaying = true;
-      if (stepTimer) clearInterval(stepTimer);
-      if (progressTimer) clearInterval(progressTimer);
-
-      const track = PREVIEW_TRACKS[currentTrackIdx];
-      const stepMs = Math.round((60 / track.bpm / 2) * 1000);
-      triggerSynthStep();
-      stepTimer = setInterval(triggerSynthStep, stepMs);
-
-      progressTimer = setInterval(function () {
-        if (!isPlaying) return;
-        elapsedSec += 0.5;
-        if (elapsedSec >= 30) {
-          elapsedSec = 0;
-          nextTrack(true);
-          return;
-        }
-        const seekEl = document.getElementById('track-seek');
-        const timeEl = document.getElementById('player-time-readout');
-        if (seekEl) seekEl.value = String(elapsedSec);
-        if (timeEl) {
-          const secStr = String(Math.floor(elapsedSec)).padStart(2, '0');
-          timeEl.textContent = `00:${secStr} / 00:30`;
-        }
-      }, 500);
-
-      updatePlayerUI();
-    }
-
-    function togglePlay() {
-      if (isPlaying) {
-        stopPlayback();
-      } else {
-        startPlayback();
-      }
-    }
-
-    function selectTrack(idx) {
-      if (idx < 0 || idx >= PREVIEW_TRACKS.length) return;
-      currentTrackIdx = idx;
-      elapsedSec = 0;
-      stepIndex = 0;
-      startPlayback();
-    }
-
-    function nextTrack(autoContinue) {
-      currentTrackIdx = (currentTrackIdx + 1) % PREVIEW_TRACKS.length;
-      elapsedSec = 0;
-      stepIndex = 0;
-      if (isPlaying || autoContinue) {
-        startPlayback();
-      } else {
-        updatePlayerUI();
-      }
-    }
-
-    function prevTrack() {
-      currentTrackIdx = (currentTrackIdx - 1 + PREVIEW_TRACKS.length) % PREVIEW_TRACKS.length;
-      elapsedSec = 0;
-      stepIndex = 0;
-      if (isPlaying) {
-        startPlayback();
-      } else {
-        updatePlayerUI();
-      }
-    }
-
-    function seekPreview(val) {
-      elapsedSec = parseFloat(val) || 0;
-      const timeEl = document.getElementById('player-time-readout');
-      if (timeEl) {
-        const secStr = String(Math.floor(elapsedSec)).padStart(2, '0');
-        timeEl.textContent = `00:${secStr} / 00:30`;
-      }
-    }
-
-    function setPlayerVolume(val) {
-      const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
-      playerVolume = pct / 100;
-      if (masterGain && audioCtx) {
-        masterGain.gain.setValueAtTime(playerVolume * 0.35, audioCtx.currentTime);
-      }
-      const readout = document.getElementById('volume-readout');
-      if (readout) readout.textContent = `${pct}%`;
-    }
-
-    function drawAudioVisualizer() {
-      const canvas = document.getElementById('audio-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      const w = canvas.width;
-      const h = canvas.height;
-      const colorBg = getCssToken('--background');
-      const colorGrid = getCssToken('--outline-variant');
-      const colorPink = getCssToken('--primary');
-      const colorCyan = getCssToken('--secondary');
-
-      ctx.fillStyle = colorBg;
-      ctx.fillRect(0, 0, w, h);
-
-      // Subtle HUD grid lines
-      ctx.strokeStyle = colorGrid;
-      ctx.lineWidth = 1;
-      for (let y = 32; y < h; y += 32) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
-      }
-
-      if (analyser && isPlaying) {
-        const freqData = new Uint8Array(analyser.frequencyBinCount);
-        const timeData = new Uint8Array(analyser.frequencyBinCount);
-        analyser.getByteFrequencyData(freqData);
-        analyser.getByteTimeDomainData(timeData);
-
-        // Frequency spectrum bars (Cyan)
-        const barCount = 32;
-        const barWidth = (w / barCount) - 4;
-        ctx.fillStyle = colorCyan;
-        ctx.globalAlpha = 0.28;
-        for (let i = 0; i < barCount; i++) {
-          const val = freqData[i] || 0;
-          const barH = Math.max(4, (val / 255) * (h * 0.8));
-          ctx.fillRect(i * (barWidth + 4) + 2, h - barH, barWidth, barH);
-        }
-
-        // Top neon rim on bars
-        ctx.globalAlpha = 0.9;
-        for (let i = 0; i < barCount; i++) {
-          const val = freqData[i] || 0;
-          const barH = Math.max(4, (val / 255) * (h * 0.8));
-          ctx.fillRect(i * (barWidth + 4) + 2, h - barH, barWidth, 2);
-        }
-
-        // Lit waveform line (Pink)
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = colorPink;
-        ctx.lineWidth = 2;
-        ctx.shadowColor = colorPink;
-        ctx.shadowBlur = 8;
-        ctx.beginPath();
-        const sliceW = w / timeData.length;
-        for (let i = 0; i < timeData.length; i++) {
-          const v = timeData[i] / 128.0;
-          const y = (v * h) / 2;
-          if (i === 0) ctx.moveTo(0, y);
-          else ctx.lineTo(i * sliceW, y);
-        }
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-      } else {
-        // Resting flat oscilloscope trace + subtle crown peak geometry
-        ctx.strokeStyle = colorPink;
-        ctx.lineWidth = 1.5;
-        ctx.globalAlpha = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(0, h / 2);
-        ctx.lineTo(w * 0.35, h / 2);
-        ctx.lineTo(w * 0.42, h * 0.28);
-        ctx.lineTo(w * 0.47, h * 0.56);
-        ctx.lineTo(w * 0.50, h * 0.20);
-        ctx.lineTo(w * 0.53, h * 0.56);
-        ctx.lineTo(w * 0.58, h * 0.28);
-        ctx.lineTo(w * 0.65, h / 2);
-        ctx.lineTo(w, h / 2);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-
-      vizAnimId = requestAnimationFrame(drawAudioVisualizer);
-    }
-
-    // =========================================================================
-    // 5. OFFICIAL CHANNEL COPY FEEDBACK (NO OUTBOUND LINKS)
-    // =========================================================================
-    function copyChannel(text) {
-      const feedback = document.getElementById('copy-feedback');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          if (feedback) feedback.textContent = `已複製官方帳號資訊：${text}`;
-        }).catch(function () {
-          if (feedback) feedback.textContent = `官方帳號識別：${text}`;
-        });
-      } else if (feedback) {
-        feedback.textContent = `官方帳號識別：${text}`;
-      }
-    }
-
-    // =========================================================================
-    // 6. SCROLL REVEAL & INITIALIZATION
+    // 4. Boot & Scroll Reveal
     // =========================================================================
     document.addEventListener('DOMContentLoaded', function () {
-      // Render Lucide icons if loaded
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
+      selectTimeline('2015', document.querySelector('.timeline-btn'));
+      renderDiscography();
+      selectTourEra('2026', document.querySelector('#live-awards .btn-neon'));
+
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
       }
 
-      // Initialize member default tabs
-      switchMemberTab('eiji', 'profile', null);
-      switchMemberTab('tomoki', 'profile', null);
-      switchMemberTab('reiji', 'profile', null);
-
-      // Initialize discography grid & audio deck
-      filterDiscography('all', null);
-      updatePlayerUI();
-
-      // Start single canvas render loop
       if (vizAnimId) cancelAnimationFrame(vizAnimId);
-      drawAudioVisualizer();
+      drawVisualizer();
 
-      // IntersectionObserver for narrative scroll reveals (trigger once)
-      const revealEls = document.querySelectorAll('.reveal-block');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries, obs) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              entry.target.classList.remove('will-reveal');
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08 });
-
-        revealEls.forEach(function (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top > window.innerHeight * 0.92) {
-            el.classList.add('will-reveal');
-            observer.observe(el);
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
           }
         });
-      }
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-item').forEach(function (el) {
+        observer.observe(el);
+      });
     });
   </script>
 </body>
